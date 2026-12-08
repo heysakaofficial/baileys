@@ -101,6 +101,6 @@
         "node": ">=20.0.0"
     }, 
     "bugs": {
-      "url": "https://heysaka/baileys/issues"
+      "url": "https://github.com/pou-code/WaBail/issues"
     }
 }
