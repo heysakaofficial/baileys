@@ -1,7 +1,7 @@
 syntax = "proto3";
-package waproto;
+package proto;
 
-/// WhatsApp Version: 2.3000.1057602794
+/// WhatsApp Version: 2.3000.1052536159
 
 message ACP2Setting {
     optional bool enabled = 1;
@@ -50,34 +50,6 @@ message ADVSignedKeyIndexList {
     optional bytes accountSignatureKey = 3;
 }
 
-enum AIAgentsChatDestination {
-    OPEN = 0;
-    TEE = 1;
-}
-message AIAgentsChatRequest {
-    optional string message = 1;
-    optional PSIConversationContext conversationContext = 2;
-    optional PSIToolQueryData toolResponse = 3;
-    optional bytes psiChatRequestMetadata = 4;
-    optional AIAgentsChatDestination previousTurnDestination = 5;
-    optional bool enableSuggestedPrompts = 6;
-    optional AIConfigOverrides configOverrides = 7;
-}
-
-message AIAgentsChatResponse {
-    optional string response = 1;
-    optional PSIMetadata psiMetadata = 2;
-    optional TEEResponseStatus status = 3;
-    optional bytes psiChatResponseMetadata = 4;
-    optional AIRichResponseUnifiedResponse unifiedResponse = 5;
-}
-
-message AIConfigOverrides {
-    optional string useCase = 1;
-    optional bool callQp = 2;
-    optional bool enableWebSearch = 3;
-}
-
 message AIHomeState {
     optional int64 lastFetchTime = 1;
     repeated AIHomeOption capabilityOptions = 2;
@@ -117,13 +89,6 @@ message AIMediaCollectionMetadata {
 message AIMetadataOperation {
     optional HatchMetadataSync hatchMetadataSync = 1;
     optional BizAIMetadataSync bizAiMetadataSync = 2;
-}
-
-message AIPersonaMetadata {
-    optional string botFbid = 1;
-    optional string personaId = 2;
-    optional string displayName = 3;
-    optional string descriptionText = 4;
 }
 
 message AIProvenance {
@@ -305,7 +270,6 @@ message AIRichResponseTableMetadata {
 
 message AIRichResponseUnifiedResponse {
     optional bytes data = 1;
-    optional bytes gzipData = 2;
 }
 
 enum AISubscriptionRequestType {
@@ -316,21 +280,6 @@ enum AISubscriptionRequestType {
 }
 message AISubscriptionUpsellMetadata {
     optional AISubscriptionRequestType requestType = 1;
-}
-
-message AISuggestedPromptsRequest {
-    repeated ConversationContext conversations = 1;
-    map<string, ConfigOverrideValue> config_overrides = 2;
-    optional string quotedMessageId = 3;
-    optional ConversationContext conversationHistory = 4;
-    optional TeeChatContext additionalContext = 5;
-    optional string senderName = 6;
-}
-
-message AISuggestedPromptsResponse {
-    repeated SuggestedPrompt suggestedPrompts = 1;
-    optional AIRichResponseUnifiedResponse additionalResponse = 2;
-    map<string, ConfigOverrideValue> config_overrides = 3;
 }
 
 message AIThreadInfo {
@@ -359,12 +308,6 @@ message Account {
     optional string username = 2;
     optional string countryCode = 3;
     optional bool isUsernameDeleted = 4;
-    optional PnLearnState pnLearnState = 6;
-    enum PnLearnState {
-        UNSET = 0;
-        SHARED = 1;
-        HIDDEN = 2;
-    }
 }
 
 message AccountLinkingOpaqueData {
@@ -377,112 +320,6 @@ message AccountLinkingOpaqueData {
 message ActionLink {
     optional string url = 1;
     optional string buttonTitle = 2;
-}
-
-message ActionSuggestionsRequest {
-    repeated TEEMessage messages = 1;
-    repeated ClientAction actionsShown = 2;
-    optional string viewerName = 3;
-    optional string currentTime = 4;
-}
-
-message ActionSuggestionsResponse {
-    optional TEEResponseStatus status = 1;
-    repeated ClientAction actions = 2;
-}
-
-message AddDeviceKeysOutput {
-    required bytes devicePublicKey = 1;
-    required bytes epochAuthPublicKey = 2;
-    required bytes epochAuthPublicKeySig = 3;
-    required bytes epochStoragePublicKey = 4;
-    required bytes epochStoragePublicKeySig = 5;
-    required bytes epochStoragePrivateKey = 6;
-    required bytes orfClientState = 7;
-}
-
-message AddDeviceSyncEpochInput {
-    required uint64 epochId = 1;
-    required int32 epochAnonId = 2;
-    optional bytes encryptedEpochKey = 3;
-    required bytes senderAuthPubKey = 4;
-    optional uint64 nextEpochId = 5;
-}
-
-enum AgeStatus {
-    AGE_UNKNOWN = 0;
-    AGE_OVER_18 = 1;
-    AGE_UNDER_18 = 2;
-}
-message AggregationData {
-    optional bytes key = 1;
-    optional int32 value = 2;
-}
-
-message AggregationRequest {
-    optional AggregationData aggregationData = 1;
-}
-
-message AletheiaRequest {
-    repeated AletheiaUserRequest userRequests = 1;
-    optional bool mockSoteriaLookup = 2;
-    optional int32 loadTestQps = 3;
-    optional int32 loadTestRunningPeriodInSec = 4;
-}
-
-message AletheiaResponse {
-    repeated ValidationResult results = 1;
-    message ValidationResult {
-        optional string requestId = 1;
-        optional bool success = 2;
-        optional string failureReason = 3;
-        optional uint64 timestamp = 4;
-        optional ResultCode resultCode = 5;
-        enum ResultCode {
-            RESULT_CODE_UNSPECIFIED = 0;
-            SUCCEEDED = 1;
-            ROOT_HASH = 2;
-            LOOKUP_PROOF = 3;
-            CLIENT_IDENTITY = 4;
-            KEY_MISMATCH = 5;
-            SOTERIA_LOOKUP = 6;
-            INVALID_REQUEST = 7;
-            AUDITOR_SIGNATURE_MISSING = 8;
-            AUDITOR_SIGNATURE_INVALID = 9;
-        }
-    }
-    
-}
-
-message AletheiaUserRequest {
-    optional string requestId = 1;
-    optional string userId = 2;
-    optional bytes cikPub = 3;
-}
-
-message AmdSevSnpPolicy {
-    optional uint32 vmpl = 1;
-    optional GuestPolicy guestPolicy = 2;
-    map<string, MinimumTcbPolicy> minimum_tcb_policies = 3;
-    optional PlatformPolicy platformPolicy = 4;
-}
-
-message AppraisalPolicy {
-    repeated TeePlatformTcb tcbs = 1;
-    map<string, ArtifactPolicy> artifact_policies = 2;
-    optional bool allowUnknownArtifacts = 3;
-}
-
-message ArtifactPolicy {
-    repeated string namespaces = 1;
-    optional uint64 validityTimeS = 2;
-    optional bool isOptional = 3;
-    optional bytes validatorCtx = 4;
-}
-
-message AskMetaAIAction {
-    required string prompt = 1;
-    required string title = 2;
 }
 
 message AutoDownloadSettings {
@@ -498,9 +335,9 @@ message AvatarUserSettings {
 }
 
 message BackwardEdge {
-    required bytes encryptedPrevEpochAnonId = 1;
-    required bytes encryptedPrevEpochRootKey = 2;
-    required bytes prevEpochRootKeyFingerprint = 3;
+    optional bytes encryptedPrevEpochAnonId = 1;
+    optional bytes encryptedPrevEpochRootKey = 2;
+    optional bytes prevEpochRootKeyFingerprint = 3;
 }
 
 message BizAIMetadataSync {
@@ -676,19 +513,6 @@ message BotCapabilityMetadata {
         AI_STUDY_QUIZ_ENABLED = 82;
         HATCH_CVM_ENABLED = 83;
         RICH_RESPONSE_SOCIAL_ENTITY_PREFETCH_SCHEDULER_ENABLED = 84;
-        AI_MUSE_JARVIS_EXTENDED_CARDS_ENABLED = 85;
-        AI_INTERJECTIONS_ENABLED = 86;
-        AI_RICH_RESPONSE_READ_ALOUD_ENABLED = 87;
-        AI_RICH_RESPONSE_ITEM_LISTS_ENABLED = 88;
-        RICH_RESPONSE_SIDE_BY_SIDE_BUFFER_BOTH = 89;
-        AI_MUSE_JARVIS_ENVELOPE_GZIP_ENABLED = 90;
-        AI_RICH_RESPONSE_INLINE_MEDIA_LIGHTBOX_ENABLED = 91;
-        HATCH_DEVICE_NODE_HOST = 92;
-        AI_MUSE_JARVIS_PAYLOAD_GZIP_ENABLED = 93;
-        AI_RICH_RESPONSE_A2UI_CARDS_ENABLED = 94;
-        AI_RICH_RESPONSE_READ_ALOUD_LENGTH_APPROXIMATION_ENABLED = 95;
-        AI_RICH_RESPONSE_READ_ALOUD_ACTION_TRAY_ENABLED = 96;
-        RICH_RESPONSE_SIDE_BY_SIDE_PARALLEL_STREAMING = 97;
     }
 }
 
@@ -1002,7 +826,6 @@ enum BotMetricsEntryPoint {
     CONTACTS_TAB = 57;
     NEW_3P_AGENT_CREATION = 58;
     SHARE = 59;
-    BIRTHDAY_BANNER = 60;
 }
 message BotMetricsMetadata {
     optional string destinationId = 1;
@@ -1282,6 +1105,29 @@ message BotUnifiedResponseMutation {
     
 }
 
+enum COMMAND_COMMAND_TYPE {
+    EVERYONE = 1;
+    SILENT = 2;
+    AI = 3;
+    AI_IMAGINE = 4;
+}
+enum CONSUMER_APPLICATION_EXTENDED_TEXT_MESSAGE_PREVIEW_TYPE {
+    NONE = 0;
+    VIDEO = 1;
+}
+enum CONSUMER_APPLICATION_METADATA_SPECIAL_TEXT_SIZE {
+    SMALL = 1;
+    MEDIUM = 2;
+    LARGE = 3;
+}
+enum CONSUMER_APPLICATION_STATUS_TEXT_MESAGE_FONT_TYPE {
+    SANS_SERIF = 0;
+    SERIF = 1;
+    NORICAN_REGULAR = 2;
+    BRYNDAN_WRITE = 3;
+    BEBASNEUE_REGULAR = 4;
+    OSWALD_HEAVY = 5;
+}
 message CallLogRecord {
     optional CallResult callResult = 1;
     optional bool isDndMode = 2;
@@ -1357,34 +1203,6 @@ message ChatLockSettings {
     optional UserPassword secretCode = 2;
 }
 
-message ChatMessage {
-    optional ChatRole role = 1;
-    optional string content = 2;
-}
-
-message ChatParticipationRequest {
-    optional TeeChatRequest teeChatRequest = 1;
-    optional AIPersonaMetadata aiPersonaMetadata = 2;
-    optional string chatJid = 3;
-    optional string senderJid = 4;
-    optional bytes messageSecret = 5;
-    optional bytes deviceIdentityToken = 6;
-    optional uint32 senderDeviceId = 7;
-    optional uint32 expiration = 8;
-    optional DisappearingMode disappearingMode = 9;
-    optional string threadKey = 10;
-    optional AIThreadInfo aiThreadInfo = 11;
-    optional uint32 afterReadDuration = 12;
-    optional string responseStanzaIdOverride = 13;
-    optional bytes teeClientRoutingSecret = 14;
-    optional string meLocalizedString = 15;
-    optional TEELabyrinthContext labyrinthContext = 16;
-}
-
-enum ChatRole {
-    USER = 0;
-    ASSISTANT = 1;
-}
 message ChatRowOpaqueData {
     optional DraftMessage draftMessage = 1;
     message DraftMessage {
@@ -1424,28 +1242,11 @@ message ChatRowOpaqueData {
     
 }
 
-message CheckIntegrityRequest {
-    repeated TEEMessage messages = 1;
-}
-
-message CheckIntegrityResponse {
-    optional string text = 1;
-    optional TEEResponseStatus status = 2;
-}
-
 message Citation {
-    required string title = 1;
-    required string subtitle = 2;
-    required string cmsId = 3;
-    required string imageUrl = 4;
-}
-
-message ClientAction {
-    oneof action {
-        AskMetaAIAction askMetaAiAction = 1;
-        CreateATaskAction createATaskAction = 2;
-        CreateAPollAction createAPollAction = 3;
-    }
+    optional string title = 1;
+    optional string subtitle = 2;
+    optional string cmsId = 3;
+    optional string imageUrl = 4;
 }
 
 message ClientPairingProps {
@@ -1456,8 +1257,6 @@ message ClientPairingProps {
     optional bytes subscriptionSyncPayload = 5;
     optional bool isBotJidDbMigrated = 6;
     optional bytes companionAddPeerPayload = 7;
-    optional bool isCompanionRegistrationFgsEnabled = 8;
-    optional bool isCompanionPairingProgressUiEnabled = 10;
 }
 
 message ClientPayload {
@@ -1498,7 +1297,6 @@ message ClientPayload {
     repeated string pairedPeripherals = 47;
     optional bytes testIsolationId = 48;
     optional int64 messageSts = 49;
-    optional IntegrationAttestation integrationAttestation = 50;
     enum AccountType {
         DEFAULT = 0;
         GUEST = 1;
@@ -1560,11 +1358,6 @@ message ClientPayload {
         SERVICE_EXTENSION = 1;
         INTENTS_EXTENSION = 2;
     }
-    message IntegrationAttestation {
-        optional string staticUnbound = 1;
-        optional string onlineSigned = 3;
-    }
-    
     message InteropData {
         optional uint64 accountId = 1;
         optional bytes token = 2;
@@ -1616,7 +1409,6 @@ message ClientPayload {
             VR = 4;
             SMART_DISPLAY = 5;
             SMART_SPEAKER = 6;
-            AGENT = 7;
         }
         enum DistributionChannel {
             APPSTORE = 0;
@@ -1739,6 +1531,13 @@ message CombinedFingerprint {
     optional FingerprintData remoteFingerprint = 3;
 }
 
+message Command {
+    optional COMMAND_COMMAND_TYPE commandType = 1;
+    optional uint32 offset = 2;
+    optional uint32 length = 3;
+    optional string validationToken = 4;
+}
+
 message CommentMetadata {
     optional MessageKey commentParentKey = 1;
     optional uint32 replyCount = 2;
@@ -1754,67 +1553,216 @@ message CompanionEphemeralIdentity {
     optional string ref = 3;
 }
 
-message CompanionRecoverySession {
-    optional bytes recoverySessionPubKey = 1;
-    optional int64 timestamp = 2;
-    optional bytes primaryRecoveryPubKey = 3;
-    optional bytes primaryIdentityPubKey = 4;
-    optional bytes originalCompanionIdentityPubKey = 5;
-}
-
-message CompanionRecoverySessionSigned {
-    optional bytes companionRecoverySession = 1;
-    optional bytes sessionSignature = 2;
-    optional bytes delegationSignature = 3;
-    optional bytes companionRecoveryPubKey = 4;
-    optional int64 companionRecoveryTimestamp = 5;
-    optional bytes companionRecoveryKeyOriginalSig = 6;
-    optional bytes companionRecoveryKeyNewSig = 7;
-    optional bytes companionIdentityPubKey = 8;
-    optional bytes companionKemCiphertext = 9;
-}
-
-message CompanionTestMessageThreadIdInput {
-}
-
-message CompanionTestMessageThreadIdOutput {
-    oneof result {
-        CompanionTestMessageThreadIdSuccess success = 1;
-        string error = 2;
-    }
-}
-
-message CompanionTestMessageThreadIdSuccess {
-    required string threadId = 1;
-}
-
-message ComputeClientSealTokenInput {
-    required bytes orfClientState = 1;
-    required uint64 backupId = 2;
-}
-
-message ComputeClientSealTokenOutput {
-    oneof result {
-        ComputeClientSealTokenSuccess success = 1;
-        string error = 2;
-    }
-}
-
-message ComputeClientSealTokenSuccess {
-    required bytes clientSealToken = 1;
-}
-
 message Config {
     map<uint32, Field> field = 1;
+    optional uint32 version = 2;
 }
 
-message ConfigOverrideValue {
-    oneof value {
-        int64 longConfigValue = 1;
-        bool boolConfigValue = 2;
-        string stringConfigValue = 3;
-        bytes bytesConfigValue = 4;
+message ConsumerApplication {
+    optional Payload payload = 1;
+    optional Metadata metadata = 2;
+    message ApplicationData {
+        oneof applicationContent {
+            ConsumerApplication.RevokeMessage revoke = 1;
+        }
     }
+    
+    message AudioMessage {
+        optional SubProtocol audio = 1;
+        optional bool ptt = 2;
+    }
+    
+    message ContactMessage {
+        optional SubProtocol contact = 1;
+    }
+    
+    message ContactsArrayMessage {
+        optional string displayName = 1;
+        repeated ConsumerApplication.ContactMessage contacts = 2;
+    }
+    
+    message Content {
+        oneof content {
+            MessageText messageText = 1;
+            ConsumerApplication.ImageMessage imageMessage = 2;
+            ConsumerApplication.ContactMessage contactMessage = 3;
+            ConsumerApplication.LocationMessage locationMessage = 4;
+            ConsumerApplication.ExtendedTextMessage extendedTextMessage = 5;
+            ConsumerApplication.StatusTextMesage statusTextMessage = 6;
+            ConsumerApplication.DocumentMessage documentMessage = 7;
+            ConsumerApplication.AudioMessage audioMessage = 8;
+            ConsumerApplication.VideoMessage videoMessage = 9;
+            ConsumerApplication.ContactsArrayMessage contactsArrayMessage = 10;
+            ConsumerApplication.LiveLocationMessage liveLocationMessage = 11;
+            ConsumerApplication.StickerMessage stickerMessage = 12;
+            ConsumerApplication.GroupInviteMessage groupInviteMessage = 13;
+            ConsumerApplication.ViewOnceMessage viewOnceMessage = 14;
+            ConsumerApplication.ReactionMessage reactionMessage = 16;
+            ConsumerApplication.PollCreationMessage pollCreationMessage = 17;
+            ConsumerApplication.PollUpdateMessage pollUpdateMessage = 18;
+            ConsumerApplication.EditMessage editMessage = 19;
+        }
+    }
+    
+    message DocumentMessage {
+        optional SubProtocol document = 1;
+        optional string fileName = 2;
+    }
+    
+    message EditMessage {
+        optional MessageKey key = 1;
+        optional MessageText message = 2;
+        optional int64 timestampMs = 3;
+    }
+    
+    message ExtendedTextMessage {
+        optional MessageText text = 1;
+        optional string matchedText = 2;
+        optional string canonicalUrl = 3;
+        optional string description = 4;
+        optional string title = 5;
+        optional SubProtocol thumbnail = 6;
+        optional CONSUMER_APPLICATION_EXTENDED_TEXT_MESSAGE_PREVIEW_TYPE previewType = 7;
+    }
+    
+    message GroupInviteMessage {
+        optional string groupJid = 1;
+        optional string inviteCode = 2;
+        optional int64 inviteExpiration = 3;
+        optional string groupName = 4;
+        optional bytes jpegThumbnail = 5;
+        optional MessageText caption = 6;
+    }
+    
+    message ImageMessage {
+        optional SubProtocol image = 1;
+        optional MessageText caption = 2;
+    }
+    
+    message InteractiveAnnotation {
+        repeated ConsumerApplication.Point polygonVertices = 1;
+        oneof action {
+            ConsumerApplication.Location location = 2;
+        }
+    }
+    
+    message LiveLocationMessage {
+        optional ConsumerApplication.Location location = 1;
+        optional uint32 accuracyInMeters = 2;
+        optional float speedInMps = 3;
+        optional uint32 degreesClockwiseFromMagneticNorth = 4;
+        optional MessageText caption = 5;
+        optional int64 sequenceNumber = 6;
+        optional uint32 timeOffset = 7;
+    }
+    
+    message Location {
+        optional double degreesLatitude = 1;
+        optional double degreesLongitude = 2;
+        optional string name = 3;
+    }
+    
+    message LocationMessage {
+        optional ConsumerApplication.Location location = 1;
+        optional string address = 2;
+    }
+    
+    message MediaPayload {
+        optional SubProtocol protocol = 1;
+    }
+    
+    message Metadata {
+        optional CONSUMER_APPLICATION_METADATA_SPECIAL_TEXT_SIZE specialTextSize = 1;
+    }
+    
+    message Option {
+        optional string optionName = 1;
+    }
+    
+    message Payload {
+        oneof payload {
+            ConsumerApplication.Content content = 1;
+            ConsumerApplication.ApplicationData applicationData = 2;
+            ConsumerApplication.Signal signal = 3;
+            ConsumerApplication.SubProtocolPayload subProtocol = 4;
+        }
+    }
+    
+    message Point {
+        optional double x = 1;
+        optional double y = 2;
+    }
+    
+    message PollAddOptionMessage {
+        repeated ConsumerApplication.Option pollOption = 1;
+    }
+    
+    message PollCreationMessage {
+        optional bytes encKey = 1;
+        optional string name = 2;
+        repeated ConsumerApplication.Option options = 3;
+        optional uint32 selectableOptionsCount = 4;
+    }
+    
+    message PollEncValue {
+        optional bytes encPayload = 1;
+        optional bytes encIv = 2;
+    }
+    
+    message PollUpdateMessage {
+        optional MessageKey pollCreationMessageKey = 1;
+        optional ConsumerApplication.PollEncValue vote = 2;
+        optional ConsumerApplication.PollEncValue addOption = 3;
+    }
+    
+    message PollVoteMessage {
+        repeated bytes selectedOptions = 1;
+        optional int64 senderTimestampMs = 2;
+    }
+    
+    message ReactionMessage {
+        optional MessageKey key = 1;
+        optional string text = 2;
+        optional string groupingKey = 3;
+        optional int64 senderTimestampMs = 4;
+        optional string reactionMetadataDataclassData = 5;
+        optional int32 style = 6;
+    }
+    
+    message RevokeMessage {
+        optional MessageKey key = 1;
+    }
+    
+    message Signal {
+    }
+    
+    message StatusTextMesage {
+        optional ConsumerApplication.ExtendedTextMessage text = 1;
+        optional fixed32 textArgb = 6;
+        optional fixed32 backgroundArgb = 7;
+        optional CONSUMER_APPLICATION_STATUS_TEXT_MESAGE_FONT_TYPE font = 8;
+    }
+    
+    message StickerMessage {
+        optional SubProtocol sticker = 1;
+    }
+    
+    message SubProtocolPayload {
+        optional FUTURE_PROOF_BEHAVIOR futureProof = 1;
+    }
+    
+    message VideoMessage {
+        optional SubProtocol video = 1;
+        optional MessageText caption = 2;
+    }
+    
+    message ViewOnceMessage {
+        oneof viewOnceContent {
+            ConsumerApplication.ImageMessage imageMessage = 1;
+            ConsumerApplication.VideoMessage videoMessage = 2;
+        }
+    }
+    
 }
 
 message ContextInfo {
@@ -1886,8 +1834,6 @@ message ContextInfo {
     optional string partnerDeepLinkToken = 83;
     optional uint32 sourceExperienceId = 84;
     repeated uint32 sourceExperienceIds = 85 [packed=true];
-    optional bytes foaMutualsSignature = 86;
-    optional fixed32 forwardReachScore = 87;
     message AdReplyInfo {
         optional string advertiserName = 1;
         optional MediaType mediaType = 2;
@@ -2036,7 +1982,6 @@ message ContextInfo {
         optional bool canRequestFeedback = 3;
         optional bool canBeReshared = 4;
         optional bool canReceiveMultiReact = 5;
-        optional bool canReceivePersonalizedQuickReplyEmojis = 6;
     }
     
     enum ForwardOrigin {
@@ -2079,9 +2024,6 @@ message ContextInfo {
         AV1_VIDEO_CHILD = 10;
         STREAMED_VIDEO_PARENT = 11;
         STREAMED_VIDEO_CHILD = 12;
-        ORIGINAL_VIDEO_CHILD = 13;
-        ORIGINAL_IMAGE_CHILD = 14;
-        STREAMED_HEVC_VIDEO_CHILD = 15;
     }
     message PartiallySelectedContent {
         optional string text = 1;
@@ -2133,7 +2075,7 @@ message ContextInfo {
 }
 
 message Conversation {
-    required string id = 1;
+    optional string id = 1;
     repeated HistorySyncMsg messages = 2;
     optional string newJid = 3;
     optional string oldJid = 4;
@@ -2198,12 +2140,6 @@ message Conversation {
     optional IdentityVerificationState identityVerification = 63;
     optional ACP2Setting acp2Setting = 64;
     optional bool acp2HistoryWithheld = 65;
-    repeated GroupRootKey groupRootKeys = 66;
-    optional bool isWorkGroup = 67;
-    optional int32 nonE2EeType = 68;
-    optional NonE2EEAttestation.AccountType contactAccountEncryptionAttestationType = 69;
-    optional uint32 unreadReplyToMyMessageCount = 70;
-    optional ConversationDraft draft = 71;
     enum EndOfHistoryTransferType {
         COMPLETE_BUT_MORE_MESSAGES_REMAIN_ON_PRIMARY = 0;
         COMPLETE_AND_NO_MORE_MESSAGE_REMAIN_ON_PRIMARY = 1;
@@ -2218,129 +2154,189 @@ message Conversation {
     }
 }
 
-message ConversationContext {
-    optional ConversationType type = 1;
-    optional string conversationName = 2;
-    repeated TEEMessage messages = 3;
-    optional bool isAgentConversation = 4;
-    optional string chatJid = 5;
-    optional TEEChatInfo chatInfo = 6;
-}
-
-message ConversationDraft {
-    optional Message content = 1;
-    optional int64 editTimestampMs = 2;
-    optional uint32 editorDeviceId = 3;
-}
-
-enum ConversationType {
-    CONVERSATION_TYPE_UNKNOWN = 0;
-    CONVERSATION_TYPE_INDIVIDUAL = 1;
-    CONVERSATION_TYPE_GROUP = 2;
-    CONVERSATION_TYPE_OTHER = 3;
-}
-message CreateAPollAction {
-    required string title = 1;
-    repeated string options = 2;
-}
-
-message CreateATaskAction {
-    required string title = 1;
-    required string datetime = 2;
-    optional Repeat repeat = 3;
-    enum Repeat {
-        NEVER = 0;
-        DAILY = 1;
-        WEEKLY = 2;
-    }
-}
-
 message CreateBackupInput {
-    required string recoveryCode = 1;
-    required uint64 userId = 2;
+    optional string recoveryCode = 1;
+    optional uint64 userId = 2;
 }
 
 message CreateBackupOutput {
+    optional DeviceOutput device = 1;
+    optional VirtualDeviceOutput virtualDevice = 2;
+    optional Epoch0Output epoch0 = 3;
+    optional bytes mailboxRootKey = 4;
+    optional string error = 5;
+}
+
+message DecryptMekForDistributionFromTransportSenderInput {
+    optional TransportSenderMEKDistributionSingleRecipient mekDistribution = 1;
+    optional bytes mekId = 2;
+    optional bytes rosterHash = 3;
+    optional bytes recipientEncSk = 4;
+    optional uint64 version = 5;
+    optional MinosClientConfig conf = 6;
+    message TransportSenderMEKDistributionSingleRecipient {
+        optional bytes encryptedMek = 1;
+        optional bytes ephemeralEncryptionPk = 2;
+        optional bytes signingPk = 3;
+        optional bytes signature = 4;
+        optional bytes recipientEpochHead = 5;
+    }
+    
+}
+
+message DecryptMekForDistributionFromTransportSenderResult {
     oneof result {
-        CreateBackupSuccess success = 1;
-        string error = 2;
+        DecryptMekForDistributionFromTransportSenderSuccess success = 1;
+        string errorMessage = 2;
     }
 }
 
-message CreateBackupSuccess {
-    required DeviceOutput device = 1;
-    required VirtualDeviceOutput virtualDevice = 2;
-    required Epoch0Output epoch0 = 3;
-    required bytes mailboxRootKey = 4;
+message DecryptMekForDistributionFromTransportSenderSuccess {
+    optional bytes mek = 1;
+}
+
+message DecryptMekForDistributionInput {
+    optional bytes toMailboxSk = 1;
+    optional bytes fromPk = 2;
+    optional bytes mekId = 3;
+    optional bytes senderEpochHead = 4;
+    optional bytes rosterHash = 5;
+    optional bytes ciphertext = 6;
+    optional bytes toEpochHead = 7;
+    optional int32 mekEncryptionVersion = 8;
+    optional MinosClientConfig conf = 9;
+}
+
+message DecryptMekForDistributionResult {
+    oneof result {
+        DecryptMekForDistributionSuccess success = 1;
+        string errorMessage = 2;
+    }
+}
+
+message DecryptMekForDistributionSuccess {
+    optional bytes mek = 1;
 }
 
 message DecryptMessageInput {
-    required bytes epochRootKey = 1;
-    required int32 epochAnonId = 2;
-    required string threadId = 3;
-    required int32 encryptionVersion = 4;
-    required bytes ciphertext = 5;
+    optional bytes epochRootKey = 1;
+    optional bytes epochAnonId = 2;
+    optional string threadId = 3;
+    optional int32 encryptionVersion = 4;
+    optional bytes ciphertext = 5;
 }
 
 message DecryptMessageOutput {
+    optional bytes plaintextPayload = 1;
+    optional string error = 2;
+}
+
+message DecryptSelfMmkDistributionInput {
+    optional bytes encryptedMmk = 1;
+    optional bytes exportRootKey = 2;
+    optional MessagingMailboxPublicData mmkPublicData = 3;
+}
+
+message DecryptSelfMmkDistributionResult {
     oneof result {
-        DecryptMessageSuccess success = 1;
-        string error = 2;
+        DecryptSelfMmkDistributionSuccess success = 1;
+        string errorMessage = 2;
     }
 }
 
-message DecryptMessageSuccess {
-    required bytes plaintextPayload = 1;
+message DecryptSelfMmkDistributionSuccess {
+    optional bytes mmkSeed = 1;
 }
 
-message DeriveEpochsInput {
-    required bytes epochStoragePrivateKey = 1;
-    repeated EpochKey epochs = 2;
-    repeated EpochDerivationEdge edges = 3;
+message DeriveAttachmentAccessTokenSecretInput {
+    optional bytes mediaKey = 1;
 }
 
-message DeriveEpochsOutput {
+message DeriveAttachmentAccessTokenSecretResult {
+    optional bytes attachmentAccessTokenSecret = 1;
+}
+
+message DeriveAttachmentPrimaryKeySecretInput {
+    optional bytes mediaKey = 1;
+}
+
+message DeriveAttachmentPrimaryKeySecretResult {
+    optional bytes attachmentPrimaryKeySecret = 1;
+}
+
+message DeriveMailboxAuthKeypairInput {
+    optional bytes exportRootKey = 1;
+    optional uint64 epochNumber = 2;
+}
+
+message DeriveMailboxAuthKeypairResult {
+    optional bytes mailboxAuthPublicKey = 1;
+    optional bytes mailboxAuthPrivateKey = 2;
+}
+
+message DeriveMailboxEncryptionKeypairInput {
+    optional bytes exportRootKey = 1;
+    optional uint64 epochNumber = 2;
+}
+
+message DeriveMailboxEncryptionKeypairResult {
+    optional bytes mailboxEncryptionPublicKey = 1;
+    optional bytes mailboxEncryptionPrivateKey = 2;
+}
+
+message DeriveMailboxSigningKeypairInput {
+    optional bytes exportRootKey = 1;
+    optional uint64 epochNumber = 2;
+}
+
+message DeriveMailboxSigningKeypairResult {
     oneof result {
-        DeriveEpochsSuccess success = 1;
-        string error = 2;
+        DeriveMailboxSigningKeypairSuccess success = 1;
+        string errorMessage = 2;
     }
 }
 
-message DeriveEpochsSuccess {
-    repeated EpochKey epochs = 1;
+message DeriveMailboxSigningKeypairSuccess {
+    optional bytes mailboxSigningPublicKey = 1;
+    optional bytes mailboxSigningPrivateKey = 2;
 }
 
 message DeriveMessageKeyInput {
-    required bytes epochRootKey = 1;
-    required int32 epochAnonId = 2;
-    required string threadId = 3;
+    optional bytes epochRootKey = 1;
+    optional bytes epochAnonId = 2;
+    optional string threadId = 3;
 }
 
 message DeriveMessageKeyOutput {
+    optional bytes messageKey = 1;
+    optional string error = 2;
+}
+
+message DeriveMessagingMailboxKeypairsInput {
+    optional bytes mmkSeed = 1;
+}
+
+message DeriveMessagingMailboxKeypairsResult {
     oneof result {
-        DeriveMessageKeySuccess success = 1;
-        string error = 2;
+        DeriveMessagingMailboxKeypairsSuccess success = 1;
+        string errorMessage = 2;
     }
 }
 
-message DeriveMessageKeySuccess {
-    required bytes messageKey = 1;
+message DeriveMessagingMailboxKeypairsSuccess {
+    optional bytes encSk = 1;
+    optional bytes encPk = 2;
+    optional bytes authSk = 3;
+    optional bytes authPk = 4;
 }
 
-message DeriveVirtualDeviceIdInput {
-    required string recoveryCode = 1;
-    required uint64 userId = 2;
-}
-
-message DeriveVirtualDeviceIdOutput {
-    oneof result {
-        DeriveVirtualDeviceIdSuccess success = 1;
-        string error = 2;
-    }
-}
-
-message DeriveVirtualDeviceIdSuccess {
-    required bytes virtualDeviceId = 1;
+message DetachedDevicePublicData {
+    optional uint64 deviceId = 1;
+    optional bytes name = 2;
+    optional bytes sigPk = 3;
+    optional bytes authPk = 4;
+    optional bytes encPk = 5;
+    optional bytes signature = 6;
 }
 
 message DeviceCapabilities {
@@ -2357,17 +2353,9 @@ message DeviceCapabilities {
     optional NewsletterChatsMigration newsletterChatsMigration = 11;
     optional HostWriteMutationSupport hostWriteMutationSupport = 12;
     optional BizAiWebOnboarding bizAiWebOnboarding = 13;
-    optional PhoneNumberSharing phoneNumberSharing = 14;
-    optional RecentConversationsOnDemand recentConversationsOnDemand = 15;
-    optional AiMuseJarvisGzip aiMuseJarvisGzip = 16;
-    optional DraftSync draftSync = 17;
     message AiFbidMigration {
         optional uint64 chatDbMigrationTimestamp = 1;
         optional uint32 supportVersion = 2;
-    }
-    
-    message AiMuseJarvisGzip {
-        optional uint32 supportVersion = 1;
     }
     
     message AiThread {
@@ -2405,10 +2393,6 @@ message DeviceCapabilities {
         optional bool refreshSupported = 1;
     }
     
-    message DraftSync {
-        optional uint32 version = 1;
-    }
-    
     message HostWriteMutationSupport {
         repeated string mutationNames = 1;
     }
@@ -2426,14 +2410,6 @@ message DeviceCapabilities {
         optional bool effectiveMigrated = 1;
         optional int64 countdownEndsAt = 2;
         optional bool rolledBack = 3;
-    }
-    
-    message PhoneNumberSharing {
-        optional bool phoneSharingSupported = 1;
-    }
-    
-    message RecentConversationsOnDemand {
-        optional bool supported = 1;
     }
     
     message ReverseHistorySync {
@@ -2467,18 +2443,16 @@ message DeviceListMetadata {
 }
 
 message DeviceOutput {
-    required bytes publicKey = 1;
-    required bytes epochAuthPublicKey = 2;
-    required bytes epochAuthPublicKeySig = 3;
-    required bytes epochStoragePublicKey = 4;
-    required bytes epochStoragePublicKeySig = 5;
+    optional bytes publicKey = 1;
+    optional bytes epochAuthPublicKey = 2;
+    optional bytes epochAuthPublicKeySig = 3;
+    optional bytes epochStoragePublicKey = 4;
+    optional bytes epochStoragePublicKeySig = 5;
     repeated int32 supportedEncryptionVersions = 6;
-    required bytes encryptionVersionSignature = 7;
-    required int32 clientVersion = 8;
-    required bytes ocmfClientState = 9;
-    required bytes epochStoragePrivateKey = 10;
-    required bytes epochAuthPrivateKey = 11;
-    required bytes deviceEpochHmac = 12;
+    optional bytes encryptionVersionSignature = 7;
+    optional int32 clientVersion = 8;
+    optional bytes ocmfClientState = 9;
+    optional bytes epochStoragePrivateKey = 10;
 }
 
 message DeviceProps {
@@ -2487,7 +2461,6 @@ message DeviceProps {
     optional PlatformType platformType = 3;
     optional bool requireFullSync = 4;
     optional HistorySyncConfig historySyncConfig = 5;
-    optional string deviceName = 6;
     message AppVersion {
         optional uint32 primary = 1;
         optional uint32 secondary = 2;
@@ -2524,7 +2497,6 @@ message DeviceProps {
         optional bool supportNewsletter = 25;
         optional bool supportUniversalReachChat = 26;
         optional bool supportOmittedConversationMetadata = 28;
-        optional bool supportDraftSync = 29;
     }
     
     enum PlatformType {
@@ -2583,32 +2555,119 @@ message DisappearingMode {
     }
 }
 
-message DraftMessageSync {
-    optional string chatJid = 1;
-    optional string altChatJid = 2;
-    optional Action action = 3;
-    optional int64 editTimestampMs = 4;
-    optional Message draft = 5;
-    optional ClearReason clearReason = 6;
-    enum Action {
-        ACTION_UNKNOWN = 0;
-        SET = 1;
-        CLEAR = 2;
-    }
-    enum ClearReason {
-        CLEAR_REASON_UNKNOWN = 0;
-        USER_CLEARED = 1;
-        SENT = 2;
-        CHAT_LOCKED = 3;
-        REPLACED_BY_NON_TEXT = 4;
-    }
+enum EXTENDED_CONTENT_MESSAGE_CTA_BUTTON_TYPE {
+    OPEN_NATIVE = 11;
 }
-
-message DynamicArtifactDigest {
-    optional string rawDigest = 1;
-    optional string namespace = 2;
+enum EXTENDED_CONTENT_MESSAGE_EXTENDED_CONTENT_TYPE {
+    UNSUPPORTED = -1;
+    IG_STORY_PHOTO_MENTION = 4;
+    IG_SINGLE_IMAGE_POST_SHARE = 9;
+    IG_MULTIPOST_SHARE = 10;
+    IG_SINGLE_VIDEO_POST_SHARE = 11;
+    IG_STORY_PHOTO_SHARE = 12;
+    IG_STORY_VIDEO_SHARE = 13;
+    IG_CLIPS_SHARE = 14;
+    IG_IGTV_SHARE = 15;
+    IG_SHOP_SHARE = 16;
+    IG_PROFILE_SHARE = 19;
+    IG_STORY_PHOTO_HIGHLIGHT_SHARE = 20;
+    IG_STORY_VIDEO_HIGHLIGHT_SHARE = 21;
+    IG_STORY_REPLY = 22;
+    IG_STORY_REACTION = 23;
+    IG_STORY_VIDEO_MENTION = 24;
+    IG_STORY_HIGHLIGHT_REPLY = 25;
+    IG_STORY_HIGHLIGHT_REACTION = 26;
+    IG_EXTERNAL_LINK = 27;
+    IG_RECEIVER_FETCH = 28;
+    FB_FEED_SHARE = 1000;
+    FB_STORY_REPLY = 1001;
+    FB_STORY_SHARE = 1002;
+    FB_STORY_MENTION = 1003;
+    FB_FEED_VIDEO_SHARE = 1004;
+    FB_GAMING_CUSTOM_UPDATE = 1005;
+    FB_PRODUCER_STORY_REPLY = 1006;
+    FB_EVENT = 1007;
+    FB_FEED_POST_PRIVATE_REPLY = 1008;
+    FB_SHORT = 1009;
+    FB_COMMENT_MENTION_SHARE = 1010;
+    FB_POST_MENTION = 1011;
+    FB_PROFILE_DIRECTORY_ITEM = 1013;
+    FB_FEED_POST_REACTION_REPLY = 1014;
+    FB_QUICKSNAP_REPLY = 1015;
+    MSG_EXTERNAL_LINK_SHARE = 2000;
+    MSG_P2P_PAYMENT = 2001;
+    MSG_LOCATION_SHARING = 2002;
+    MSG_LOCATION_SHARING_V2 = 2003;
+    MSG_HIGHLIGHTS_TAB_FRIEND_UPDATES_REPLY = 2004;
+    MSG_HIGHLIGHTS_TAB_LOCAL_EVENT_REPLY = 2005;
+    MSG_RECEIVER_FETCH = 2006;
+    MSG_IG_MEDIA_SHARE = 2007;
+    MSG_GEN_AI_SEARCH_PLUGIN_RESPONSE = 2008;
+    MSG_REELS_LIST = 2009;
+    MSG_CONTACT = 2010;
+    MSG_THREADS_POST_SHARE = 2011;
+    MSG_FILE = 2012;
+    MSG_AVATAR_DETAILS = 2013;
+    MSG_AI_CONTACT = 2014;
+    MSG_MEMORIES_SHARE = 2015;
+    MSG_SHARED_ALBUM_REPLY = 2016;
+    MSG_SHARED_ALBUM = 2017;
+    MSG_OCCAMADILLO_XMA = 2018;
+    MSG_GEN_AI_SUBSCRIPTION = 2021;
+    MSG_GEN_AI_REMINDER = 2022;
+    MSG_GEN_AI_MEMU_ONBOARDING_RESPONSE = 2023;
+    MSG_NOTE_REPLY = 2024;
+    MSG_NOTE_MENTION = 2025;
+    GEN_AI_ENTITY = 2026;
+    MSG_OPG_P2P_PAYMENT = 2027;
+    GEN_AI_RICH_RESPONSE = 2028;
+    MSG_MUSIC_STICKER = 2029;
+    MSG_PHONE_NUMBER = 2030;
+    AI_ACTIVITY_SHARE = 2031;
+    MSG_PRIVATE_XMA = 2032;
+    MSG_SOCIAL_CUE_MEMORIES = 2033;
+    MSG_MANUS_GROWTH_REFERRAL = 2060;
+    MSG_MOMENT_LINK = 2061;
+    MSG_HORIZON_WEEL = 2062;
+    MSG_MOMENT_ADDED = 2063;
+    RTC_AUDIO_CALL = 3000;
+    RTC_VIDEO_CALL = 3001;
+    RTC_MISSED_AUDIO_CALL = 3002;
+    RTC_MISSED_VIDEO_CALL = 3003;
+    RTC_GROUP_AUDIO_CALL = 3004;
+    RTC_GROUP_VIDEO_CALL = 3005;
+    RTC_MISSED_GROUP_AUDIO_CALL = 3006;
+    RTC_MISSED_GROUP_VIDEO_CALL = 3007;
+    RTC_ONGOING_AUDIO_CALL = 3008;
+    RTC_ONGOING_VIDEO_CALL = 3009;
+    MSG_RECEIVER_FETCH_FALLBACK = 3025;
+    DATACLASS_SENDER_COPY = 4000;
 }
-
+enum EXTENDED_CONTENT_MESSAGE_OVERLAY_ICON_GLYPH {
+    INFO = 0;
+    EYE_OFF = 1;
+    NEWS_OFF = 2;
+    WARNING = 3;
+    PRIVATE = 4;
+    NONE = 5;
+    MEDIA_LABEL = 6;
+    POST_COVER = 7;
+    POST_LABEL = 8;
+    WARNING_SCREENS = 9;
+}
+enum EXTENDED_CONTENT_MESSAGE_XMA_DATACLASS_TYPE {
+    SENDER_COPY = 0;
+    SERVER = 1;
+    SIGNED_CLIENT = 2;
+}
+enum EXTENDED_CONTENT_MESSAGE_XMA_LAYOUT_TYPE {
+    SINGLE = 0;
+    HSCROLL = 1;
+    PORTRAIT = 3;
+    STANDARD_DXMA = 12;
+    LIST_DXMA = 15;
+    GRID = 16;
+}
 message EmbeddedContent {
     oneof content {
         EmbeddedMessage embeddedMessage = 1;
@@ -2638,40 +2697,67 @@ message EmbeddedMusic {
     optional int64 overlapDurationInMs = 14;
 }
 
+message EncryptMekForDistributionInput {
+    optional bytes senderEpochHead = 1;
+    optional bytes toMailboxPk = 2;
+    optional MailboxAuthKP fromKeypair = 3;
+    optional MekBundle mek = 4;
+    optional bytes toEpochHead = 5;
+    optional MinosClientConfig conf = 6;
+    message MailboxAuthKP {
+        optional bytes sk = 1;
+        optional bytes pk = 2;
+    }
+    
+}
+
+message EncryptMekForDistributionResult {
+    optional bytes ciphertext = 1;
+    optional uint64 version = 2;
+}
+
+message EncryptMeksForDistributionFromTransportSenderInput {
+    optional MekBundle mek = 1;
+    optional TransportSigningKP transportSigningKp = 2;
+    repeated bytes recipientMailboxEncryptionPks = 3;
+    repeated bytes recipientEpochHeads = 4;
+    optional MinosClientConfig conf = 5;
+    message TransportSigningKP {
+        optional bytes sk = 1;
+        optional bytes pk = 2;
+    }
+    
+}
+
+message EncryptMeksForDistributionFromTransportSenderResult {
+    repeated bytes encryptedMeks = 1;
+    optional bytes ephemeralEncryptionPk = 2;
+    optional bytes signingPk = 3;
+    optional bytes signature = 4;
+    optional uint64 version = 5;
+}
+
 message EncryptMessageInput {
-    required bytes epochRootKey = 1;
-    required bytes mailboxRootKey = 2;
-    required bytes orfClientState = 3;
-    required int32 epochAnonId = 4;
-    required uint64 epochId = 5;
-    required string threadId = 6;
-    required uint64 waCanonicalUserFbid = 7;
-    required uint64 timestampMs = 8;
-    required uint64 backupId = 9;
-    required bytes plaintextPayload = 10;
-    required string stanzaId = 11;
+    optional bytes epochRootKey = 1;
+    optional bytes mailboxRootKey = 2;
+    optional bytes orfClientState = 3;
+    optional bytes epochAnonId = 4;
+    optional uint64 epochId = 5;
+    optional string threadId = 6;
+    optional uint64 waCanonicalUserFbid = 7;
+    optional uint64 timestampMs = 8;
+    optional uint64 backupId = 9;
+    optional bytes plaintextPayload = 10;
+    optional string stanzaId = 11;
 }
 
 message EncryptMessageOutput {
-    oneof result {
-        EncryptMessageSuccess success = 1;
-        string error = 2;
-    }
-}
-
-message EncryptMessageSuccess {
-    required bytes encryptedProtobuf = 1;
-    required bytes orfThreadId = 2;
-    required string valueSecretRef = 3;
-    required uint64 offlineThreadingId = 4;
-    required uint64 timestampMs = 5;
-}
-
-message EncryptedJoinRequestPayload {
-    optional bytes encryptedAnswers = 1;
-    optional bytes encIv = 2;
-    optional bytes signalIdentityPublicKey = 3;
-    optional bytes kemCiphertext = 4;
+    optional bytes encryptedProtobuf = 1;
+    optional bytes orfThreadId = 2;
+    optional string valueSecretRef = 3;
+    optional uint64 offlineThreadingId = 4;
+    optional uint64 timestampMs = 5;
+    optional string error = 7;
 }
 
 message EncryptedPairingRequest {
@@ -2680,13 +2766,14 @@ message EncryptedPairingRequest {
 }
 
 message EncryptedSecretValuesOutput {
-    required bytes encryptedDevicePrivateKey = 1;
-    required bytes encryptedObliviousValidationTokenBlob = 2;
-    required bytes encryptedEpochStoragePrivateKey = 3;
-    required bytes encryptedOcmfClientState = 4;
-    required bytes encryptedMailboxRootKeyBlob = 6;
-    required bytes encryptedEpochAnonId = 7;
-    required bytes encryptedEpochRootKey = 8;
+    optional bytes encryptedDevicePrivateKey = 1;
+    optional bytes encryptedObliviousValidationTokenBlob = 2;
+    optional bytes encryptedEpochStoragePrivateKey = 3;
+    optional bytes encryptedOcmfClientState = 4;
+    optional bytes encryptedOrfClientStateV2 = 5;
+    optional bytes encryptedMailboxRootKeyBlob = 6;
+    optional bytes encryptedEpochAnonId = 7;
+    optional bytes encryptedEpochRootKey = 8;
 }
 
 message EphemeralSetting {
@@ -2695,32 +2782,27 @@ message EphemeralSetting {
 }
 
 message Epoch0Output {
-    required int32 epochAnonId = 2;
-    required bytes epochRootKeyFingerprint = 6;
-    required bytes epochRootKey = 7;
+    optional uint64 epochFbid = 1;
+    optional bytes epochAnonId = 2;
+    optional bytes epochData = 3;
+    optional bytes wrappedRootKeyForSelf = 4;
+    optional bytes epochSignature = 5;
+    optional bytes epochRootKeyFingerprint = 6;
+    optional bytes epochRootKey = 7;
 }
 
-message EpochDerivationEdge {
-    required EpochIds fromEpoch = 1;
-    required EpochIds toEpoch = 2;
-    optional ForwardEdgeInput forwardEdge = 3;
-    optional bytes backwardEdge = 4;
+message EpochPublicData {
+    optional uint64 epochNumber = 1;
+    optional string userFbid = 2;
+    optional bytes mailboxSigningPk = 3;
+    optional bytes mailboxEncryptionPk = 4;
+    optional bytes mailboxAuthPk = 5;
+    optional bytes previousEpochHead = 6;
 }
 
-message EpochIds {
-    required uint64 serverEpochId = 1;
-    required int32 epochAnonId = 2;
-}
-
-message EpochKey {
-    required uint64 serverEpochId = 1;
-    required int32 epochAnonId = 2;
-    required bytes epochRootKey = 3;
-}
-
-message EpochRoot {
-    optional string epochId = 1;
-    optional bytes rootKey = 2;
+message EpochSignatures {
+    optional bytes selfSignature = 1;
+    optional bytes prevSignature = 2;
 }
 
 message EventAdditionalMetadata {
@@ -2729,24 +2811,6 @@ message EventAdditionalMetadata {
 
 message EventInviteAdditionalMetadata {
     optional bool isUpdated = 1;
-    optional AccessStatus selfAccessStatus = 2;
-    optional RsvpStatus selfRsvpStatus = 3;
-    optional uint32 selfAdditionalGuestCount = 4;
-    optional int64 selfInviteeLastUpdatedTsUsec = 5;
-    enum AccessStatus {
-        ACCESS_STATUS_UNKNOWN = 0;
-        HAS_ACCESS = 1;
-        LEFT_EVENT = 2;
-        REMOVED_FROM_INVITE_LIST = 3;
-        UNAVAILABLE = 4;
-    }
-    enum RsvpStatus {
-        RSVP_STATUS_UNKNOWN = 0;
-        GOING = 1;
-        NOT_GOING = 2;
-        MAYBE = 3;
-        NO_RESPONSE = 4;
-    }
 }
 
 message EventResponse {
@@ -2761,6 +2825,47 @@ message ExitCode {
     optional string text = 2;
 }
 
+message ExtendedContentMessage {
+    optional SubProtocol associatedMessage = 1;
+    optional EXTENDED_CONTENT_MESSAGE_EXTENDED_CONTENT_TYPE targetType = 2;
+    optional string targetUsername = 3;
+    optional string targetId = 4;
+    optional int64 targetExpiringAtSec = 5;
+    optional EXTENDED_CONTENT_MESSAGE_XMA_LAYOUT_TYPE xmaLayoutType = 6;
+    repeated CTA ctas = 7;
+    repeated SubProtocol previews = 8;
+    optional string titleText = 9;
+    optional string subtitleText = 10;
+    optional uint32 maxTitleNumOfLines = 11;
+    optional uint32 maxSubtitleNumOfLines = 12;
+    optional SubProtocol favicon = 13;
+    optional SubProtocol headerImage = 14;
+    optional string headerTitle = 15;
+    optional EXTENDED_CONTENT_MESSAGE_OVERLAY_ICON_GLYPH overlayIconGlyph = 16;
+    optional string overlayTitle = 17;
+    optional string overlayDescription = 18;
+    optional string sentWithMessageId = 19;
+    optional string messageText = 20;
+    optional string headerSubtitle = 21;
+    optional string xmaDataclass = 22;
+    optional string contentRef = 23;
+    repeated string mentionedJid = 24;
+    repeated Command commands = 25;
+    repeated Mention mentions = 26;
+    optional EXTENDED_CONTENT_MESSAGE_XMA_DATACLASS_TYPE xmaDataclassType = 27;
+    optional string signedXmaDataclassValidation = 28;
+    optional string featureSharedSessionId = 29;
+    message CTA {
+        optional EXTENDED_CONTENT_MESSAGE_CTA_BUTTON_TYPE buttonType = 1;
+        optional string title = 2;
+        optional string actionUrl = 3;
+        optional string nativeUrl = 4;
+        optional string ctaType = 5;
+        optional string actionContentBlob = 6;
+    }
+    
+}
+
 message ExternalBlobReference {
     optional bytes mediaKey = 1;
     optional string directPath = 2;
@@ -2770,9 +2875,15 @@ message ExternalBlobReference {
     optional bytes fileEncSha256 = 6;
 }
 
+enum FUTURE_PROOF_BEHAVIOR {
+    PLACEHOLDER = 0;
+    NO_PLACEHOLDER = 1;
+    IGNORE = 2;
+}
 message Field {
     optional uint32 minVersion = 1;
     optional uint32 maxVersion = 2;
+    optional uint32 notReportableMinVersion = 3;
     optional bool isMessage = 4;
     map<uint32, Field> subfield = 5;
 }
@@ -2786,48 +2897,26 @@ message FingerprintData {
     optional bytes hashedPublicKey = 6;
 }
 
-message ForwardEdgeInput {
-    required bytes encryptedEntropy = 1;
-    required bytes authPublicKey = 2;
-}
-
 message ForwardedAIBotMessageInfo {
     optional string botName = 1;
     optional string botJid = 2;
     optional string creatorName = 3;
 }
 
-message GaiaRequest {
-    optional ChatParticipationRequest chatParticipationRequest = 1;
-    optional GaiaRequestV1 gaiaRequestV1 = 2;
+message GenerateMekInput {
+    repeated bytes epochHeads = 1;
 }
 
-message GaiaRequestV1 {
-    optional string chatJid = 1;
-    repeated WAMessage messages = 2;
-    optional WAConversation conversation = 3;
-    repeated WAConversation additionalConversations = 4;
-    optional bytes deviceIdentityToken = 5;
-    map<string, ConfigOverrideValue> config_overrides = 6;
-    optional AIPersonaMetadata aiPersonaMetadata = 7;
-    repeated TEEClientToolSpec clientToolSpecs = 8;
-    repeated TEEClientSkill clientSkills = 9;
-    repeated TEEClientToolResponse clientToolResponses = 10;
-    optional PersonalizationInfo personalizationInfo = 11;
-    optional TEELabyrinthContext labyrinthContext = 12;
-    optional string responseStanzaIdOverride = 13;
-    optional bytes teeClientRoutingSecret = 14;
-    optional string meLocalizedString = 15;
-    optional string anchorMessageId = 16;
-    optional bytes messageSecret = 17;
+message GenerateMekResult {
+    optional MekBundle mek = 1;
 }
 
-message GenericRequest {
-    optional bytes requestData = 1;
+message GenerateMekRosterHashInput {
+    repeated bytes epochHeads = 1;
 }
 
-message GenericResponse {
-    optional string responseData = 1;
+message GenerateMekRosterHashResult {
+    optional bytes rosterHash = 1;
 }
 
 message GlobalSettings {
@@ -2887,39 +2976,13 @@ message GroupHistoryWithMessageBytes {
     optional WebMessageInfoWithMessageBytes themeMessage = 5;
 }
 
-message GroupMembershipForm {
-    repeated GroupMembershipFormQuestion questions = 1;
-    optional string memberTagPrompt = 2;
-    optional uint32 schemaVersion = 3;
-}
-
-message GroupMembershipFormMemberTagAnswer {
-    optional string prompt = 1;
-    optional string memberTag = 2;
-}
-
-message GroupMembershipFormQuestion {
-    optional string text = 1;
-}
-
-message GroupMembershipFormQuestionAnswer {
-    optional GroupMembershipFormQuestion question = 1;
-    optional string answer = 2;
-}
-
-message GroupMembershipFormSubmission {
-    repeated GroupMembershipFormQuestionAnswer questionAnswers = 1;
-    optional GroupMembershipFormMemberTagAnswer memberTagAnswer = 2;
-    optional uint32 schemaVersion = 3;
-}
-
 message GroupMention {
     optional string groupJid = 1;
     optional string groupSubject = 2;
 }
 
 message GroupParticipant {
-    required string userJid = 1;
+    optional string userJid = 1;
     optional Rank rank = 2;
     optional MemberLabel memberLabel = 3;
     enum Rank {
@@ -2927,71 +2990,6 @@ message GroupParticipant {
         ADMIN = 1;
         SUPERADMIN = 2;
     }
-}
-
-message GroupParticipationInferenceRequest {
-    optional TEEMessage message = 1;
-    optional ConversationContext conversationHistory = 2;
-    map<string, ConfigOverrideValue> config_overrides = 3;
-    optional AIPersonaMetadata aiPersonaMetadata = 4;
-    optional TeeChatRequest teeChatRequest = 5;
-}
-
-message GroupParticipationInferenceResponse {
-    optional string response = 1;
-    optional AIRichResponseUnifiedResponse unifiedResponse = 2;
-    optional GroupParticipationResponse groupParticipationResponse = 3;
-    repeated GroupParticipationReactionResponse reaction = 4;
-    optional TeeChatResponse teeChatResponse = 5;
-}
-
-message GroupParticipationReactionResponse {
-    optional string reaction = 1;
-    optional string targetMessageId = 2;
-}
-
-message GroupParticipationRequest {
-    optional GroupParticipationInferenceRequest inferenceRequest = 1;
-    optional string groupJid = 2;
-    optional string senderJid = 3;
-    optional bytes messageSecret = 4;
-    optional bytes deviceIdentityToken = 5;
-    optional uint32 senderDeviceId = 6;
-    optional uint32 expiration = 25;
-    optional DisappearingMode disappearingMode = 32;
-}
-
-message GroupParticipationResponse {
-    oneof value {
-        GroupParticipationResponse.TriggeredReason triggeredReason = 1;
-        GroupParticipationResponse.NotTriggeredReason notTriggeredReason = 2;
-    }
-    enum NotTriggeredReason {
-        NOT_TRIGGERED_REASON_UNKNOWN = 0;
-        NOT_MENTIONED = 1;
-        LISTENING_MODE_TIMEOUT = 2;
-        NO_VALUE = 3;
-        NOT_ENOUGH_CONTEXT = 4;
-        NOT_AUTHORIZED = 5;
-    }
-    enum TriggeredReason {
-        TRIGGERED_REASON_UNKNOWN = 0;
-        EXPLICIT_MENTION = 1;
-        IMPLICIT_MENTION = 2;
-        LISTENING_MODE = 3;
-        WELCOME_MESSAGE = 4;
-        DIRECT_MESSAGE = 5;
-    }
-}
-
-message GroupRootKey {
-    optional string keyId = 1;
-    optional bytes rootKey = 2;
-    optional bool isCurrent = 3;
-}
-
-message GroupRootKeyRequest {
-    optional string keyId = 1;
 }
 
 message GroupRootKeyShare {
@@ -3003,13 +3001,6 @@ message GroupRootKeyShareEntry {
     optional string keyId = 2;
     optional int64 expiryTimestampMs = 3;
     optional int64 createdTimestampMs = 4;
-}
-
-message GuestPolicy {
-    optional bool debugAllowed = 1;
-    optional bool smtAllowed = 2;
-    optional bool migrateMaAllowed = 3;
-    optional bool pageSwapDisable = 4;
 }
 
 message HandshakeMessage {
@@ -3067,7 +3058,7 @@ message HatchMetadataSync {
 }
 
 message HistorySync {
-    required HistorySyncType syncType = 1;
+    optional HistorySyncType syncType = 1;
     repeated Conversation conversations = 2;
     repeated WebMessageInfo statusV3Messages = 3;
     optional uint32 chunkOrder = 5;
@@ -3090,7 +3081,6 @@ message HistorySync {
     repeated StickerMetadata favoriteStickers = 22;
     optional OmittedConversationMetadata omittedConversationMetadata = 25;
     optional string omittedConversationMetadataSnapshotId = 26;
-    optional bytes spieKey = 27;
     enum BotAIWaitListState {
         IN_WAITLIST = 0;
         AI_AVAILABLE = 1;
@@ -3150,12 +3140,6 @@ message HydratedTemplateButton {
 message IdentityKeyPairStructure {
     optional bytes publicKey = 1;
     optional bytes privateKey = 2;
-}
-
-message IdentityToken {
-    optional string senderJid = 1;
-    optional bytes deviceIdentityToken = 2;
-    optional uint32 senderDeviceId = 3;
 }
 
 message IdentityVerificationState {
@@ -3219,8 +3203,6 @@ message InteractiveAnnotation {
         ContextInfo.ForwardedNewsletterMessageInfo newsletter = 3;
         bool embeddedAction = 6;
         TapLinkAction tapAction = 7;
-        StatusPixKey pixKey = 9;
-        Message.StickerMessage sticker = 10;
     }
     enum StatusLinkType {
         RASTERIZED_LINK_PREVIEW = 1;
@@ -3259,8 +3241,19 @@ message KeyId {
     optional bytes id = 1;
 }
 
+message LIDMigrationMapping {
+    optional uint64 pn = 1;
+    optional uint64 assignedLid = 2;
+    optional uint64 latestLid = 3;
+}
+
 message LIDMigrationMappingSyncMessage {
     optional bytes encodedMappingPayload = 1;
+}
+
+message LIDMigrationMappingSyncPayload {
+    repeated LIDMigrationMapping pnToLidMappings = 1;
+    optional uint64 chatDbMigrationTimestamp = 2;
 }
 
 message LabyrinthWaCommand {
@@ -3271,15 +3264,6 @@ message LabyrinthWaCommand {
         OrfThreadIdInput orfThreadIdInput = 4;
         DeriveMessageKeyInput deriveMessageKeyInput = 5;
         RotateEpochInput rotateEpochInput = 6;
-        DeriveVirtualDeviceIdInput deriveVirtualDeviceIdInput = 7;
-        PrepareAddDeviceInput prepareAddDeviceInput = 8;
-        ComputeClientSealTokenInput computeClientSealTokenInput = 9;
-        OpenSealedThreadIdInput openSealedThreadIdInput = 10;
-        DeriveEpochsInput deriveEpochsInput = 11;
-        SealThreadIdInput sealThreadIdInput = 12;
-        PrepareAddPeerDeviceInput prepareAddPeerDeviceInput = 13;
-        CompanionTestMessageThreadIdInput companionTestMessageThreadIdInput = 14;
-        ParseCompanionTestMessageInput parseCompanionTestMessageInput = 15;
     }
 }
 
@@ -3301,12 +3285,6 @@ message LimitSharing {
     }
 }
 
-message LocalServiceStream {
-    optional string streamId = 1;
-    optional bytes payloadEgress = 2;
-    optional bytes payloadIngress = 3;
-}
-
 message LocalizedName {
     optional string lg = 1;
     optional string lc = 2;
@@ -3319,12 +3297,186 @@ message Location {
     optional string name = 3;
 }
 
-message MediaData {
-    optional string localPath = 1;
+enum MENTION_MENTION_TYPE {
+    PROFILE = 0;
+}
+message MandrakeDecryptMekInput {
+    optional bytes encryptedMek = 1;
+    optional bytes recipientsHash = 4;
+    optional bytes recipientEncSk = 5;
+    optional uint64 mekEncryptionVersion = 6;
+    optional MinosClientConfig conf = 7;
+    optional MessagingMailboxPublicData recipientMmk = 8;
+    optional bytes mekId = 9;
+    optional MerkleMembershipProof recipientMembershipProof = 10;
+    oneof senderPublicData {
+        MandrakeDecryptMekInput.MmkSenderPublicData mmkSender = 2;
+        MandrakeDecryptMekInput.EpochSenderPublicData epochSender = 3;
+        MandrakeDecryptMekInput.PrecomputedEpochSenderPublicData precomputedEpochSender = 11;
+    }
+    message EpochSenderPublicData {
+        optional EpochPublicData epochPublicData = 1;
+    }
+    
+    message MmkSenderPublicData {
+        optional MessagingMailboxPublicData mmkPublicData = 1;
+    }
+    
+    message PrecomputedEpochSenderPublicData {
+        optional bytes authPk = 1;
+        optional bytes epochHead = 2;
+    }
+    
 }
 
-message MediaDigestsResponse {
-    repeated TEEMessage messages = 1;
+message MandrakeDecryptMekResult {
+    oneof result {
+        MandrakeDecryptMekSuccess success = 1;
+        string errorMessage = 2;
+    }
+}
+
+message MandrakeDecryptMekSuccess {
+    optional bytes mek = 1;
+}
+
+message MandrakeEncryptMekInput {
+    optional MandrakeMekBundle mek = 1;
+    repeated MessagingMailboxPublicData recipients = 2;
+    optional MinosClientConfig conf = 5;
+    oneof sender {
+        MandrakeEncryptMekInput.MmkSender mmkSender = 3;
+        MandrakeEncryptMekInput.EpochSender epochSender = 4;
+        MandrakeEncryptMekInput.DetachedDeviceSender detachedDeviceSender = 6;
+    }
+    message DetachedDeviceSender {
+        optional DetachedDevicePublicData detachedDevicePublicData = 1;
+        optional bytes authSk = 2;
+        optional bytes authPk = 3;
+    }
+    
+    message EpochSender {
+        optional EpochPublicData epochPublicData = 1;
+        optional bytes authSk = 2;
+        optional bytes authPk = 3;
+    }
+    
+    message MmkSender {
+        optional MessagingMailboxPublicData mmkPublicData = 1;
+        optional bytes authSk = 2;
+        optional bytes authPk = 3;
+    }
+    
+}
+
+message MandrakeEncryptMekResult {
+    oneof result {
+        MandrakeEncryptMekSuccess success = 1;
+        string errorMessage = 2;
+    }
+}
+
+message MandrakeEncryptMekSuccess {
+    repeated MekDistributionSingleRecipient distributions = 1;
+    optional bytes recipientsHash = 2;
+    optional uint64 version = 3;
+    message MekDistributionSingleRecipient {
+        optional bytes encryptedMek = 1;
+        optional MessagingMailboxPublicData toMmk = 2;
+        optional MerkleMembershipProof recipientMembershipProof = 3;
+    }
+    
+}
+
+message MandrakeMekBundle {
+    optional bytes key = 1;
+    optional bytes mekId = 2;
+    optional bytes mailboxHeadHash = 3;
+}
+
+message MandrakeOpenEpochInput {
+    optional string userFbid = 1;
+    optional uint64 epochNumber = 2;
+    optional bytes exportRootKey = 3;
+    optional bytes previousExportRootKey = 4;
+    optional uint64 previousEpochNumber = 5;
+    optional bytes previousEpochHead = 6;
+    optional MessagingMailboxPublicData previousMmk = 7;
+    repeated DetachedDevicePublicData detachedDevices = 8;
+}
+
+message MandrakeOpenEpochResult {
+    oneof result {
+        MandrakeOpenEpochSuccess success = 1;
+        string errorMessage = 2;
+    }
+}
+
+message MandrakeOpenEpochSuccess {
+    optional MinosSignedEpoch minosSignedEpoch = 1;
+    optional SignedMmkDistributionFromMailbox signedMmkDistribution = 2;
+}
+
+message MandrakeOpenInitialEpochInput {
+    optional string userFbid = 1;
+    optional uint64 epochNumber = 2;
+    optional bytes exportRootKey = 3;
+    repeated DetachedDevicePublicData detachedDevices = 4;
+}
+
+message MandrakeOpenInitialEpochResult {
+    oneof result {
+        MandrakeOpenEpochSuccess success = 1;
+        string errorMessage = 2;
+    }
+}
+
+message MandrakeValidateAndDecryptSelfMmkInput {
+    optional MessagingMailboxPublicData newMmk = 1;
+    optional bytes signature = 2;
+    optional MessagingMailboxPublicData existingMmk = 3;
+    optional bytes exportRootKey = 4;
+    optional uint64 epochNumber = 5;
+    optional bytes expectedEpochHead = 6;
+    optional bytes encryptedMmk = 7;
+    optional uint64 version = 8;
+    optional MessagingMailboxPublicData latestStoredMmk = 9;
+}
+
+message MandrakeValidateAndDecryptSelfMmkResult {
+    oneof result {
+        MandrakeValidateAndDecryptSelfMmkSuccess success = 1;
+        string errorMessage = 2;
+    }
+}
+
+message MandrakeValidateAndDecryptSelfMmkSuccess {
+    optional bytes mmkSeed = 1;
+    optional bytes mailboxHeadHash = 2;
+}
+
+message MandrakeValidateNewMmkFromDetachedDeviceInput {
+    optional MmkFromDetachedDevice mmkFromDevice = 1;
+    optional bytes signature = 2;
+    optional MessagingMailboxPublicData prevMmk = 3;
+}
+
+message MandrakeValidateNewMmkFromMailboxInput {
+    optional MessagingMailboxPublicData newMmk = 1;
+    optional bytes signature = 2;
+    optional MessagingMailboxPublicData prevMmk = 3;
+    optional EpochPublicData epochPublicData = 4;
+}
+
+message MandrakeValidateNewMmkResult {
+    oneof result {
+        bool valid = 1;
+        string errorMessage = 2;
+    }
+}
+
+message MediaData {
+    optional string localPath = 1;
 }
 
 message MediaDomainInfo {
@@ -3395,21 +3547,29 @@ enum MediaVisibility {
     OFF = 1;
     ON = 2;
 }
+message MekBundle {
+    optional bytes key = 1;
+    optional bytes mekId = 2;
+    optional bytes rosterHash = 3;
+}
+
 message MemberLabel {
     optional string label = 1;
     optional int64 labelTimestamp = 2;
-    optional bool showAdminBadge = 3;
 }
 
-message MembershipFormKeyFingerprintVerification {
-    optional string requestId = 1;
-    optional string keyId = 2;
-    optional bytes keyFingerprint = 3;
+message Mention {
+    optional MENTION_MENTION_TYPE mentionType = 1;
+    optional string mentionedJid = 2;
+    optional uint32 offset = 3;
+    optional uint32 length = 4;
 }
 
-message MembershipFormPublicKeys {
-    optional bytes mlKemPublicKey = 1;
-    optional bytes x25519PublicKey = 2;
+message MerkleMembershipProof {
+    optional bytes proof = 1;
+    optional bytes root = 2;
+    optional uint64 leafIndex = 3;
+    optional uint64 totalLeaves = 4;
 }
 
 message Message {
@@ -3509,6 +3669,7 @@ message Message {
     optional NewsletterFollowerInviteMessage newsletterFollowerInviteMessageV2 = 113;
     optional PollResultSnapshotMessage pollResultSnapshotMessageV3 = 115;
     optional FutureProofMessage newsletterAdminProfileMessage = 116;
+    optional FutureProofMessage newsletterAdminProfileMessageV2 = 117;
     optional FutureProofMessage spoilerMessage = 118;
     optional PollCreationMessage pollCreationMessageV6 = 119;
     optional ConditionalRevealMessage conditionalRevealMessage = 120;
@@ -3530,10 +3691,6 @@ message Message {
     optional RequestLocationMessage requestLocationMessage = 136;
     optional FutureProofMessage botGroupParticipantMessage = 137;
     optional RequestLocationUpdateMessage requestLocationUpdateMessage = 138;
-    optional VpcRequestMessage vpcRequestMessage = 139;
-    optional VideoMessage instantVideoMessage = 140;
-    optional PaymentDetailsMessage paymentDetailsMessage = 141;
-    optional FutureProofMessage audioStickerPackMessage = 142;
     message AlbumMessage {
         optional uint32 expectedImageCount = 2;
         optional uint32 expectedVideoCount = 3;
@@ -3591,7 +3748,6 @@ message Message {
         optional fixed32 backgroundArgb = 20;
         optional bool viewOnce = 21;
         optional string accessibilityLabel = 22;
-        optional string caption = 24;
     }
     
     message BCallMessage {
@@ -3739,15 +3895,6 @@ message Message {
         optional bool isDoodleEnabled = 1;
     }
     
-    message ChatModeFutureProof {
-        optional ChatMode chatMode = 1;
-        enum ChatMode {
-            NOTIFIED = 0;
-            READ_ONLY = 1;
-            BLOCKED = 2;
-        }
-    }
-    
     message ChatSolidColorWallpaper {
         optional fixed32 backgroundLightArgb = 1;
         optional fixed32 backgroundDarkArgb = 2;
@@ -3802,12 +3949,6 @@ message Message {
     message CommentMessage {
         optional Message message = 1;
         optional MessageKey targetMessageKey = 2;
-    }
-    
-    message CompanionRecoveryKeyDistribution {
-        optional bytes primaryRecoveryPubKey = 1;
-        optional int64 recoveryKeyDistributionTimestamp = 2;
-        optional bytes primaryRecoveryKemPubKey = 3;
     }
     
     message ConditionalRevealMessage {
@@ -3866,7 +4007,6 @@ message Message {
         optional uint32 thumbnailWidth = 19;
         optional string caption = 20;
         optional string accessibilityLabel = 21;
-        optional string qrUrl = 23;
     }
     
     message EncCommentMessage {
@@ -4168,7 +4308,6 @@ message Message {
     
     message InitialSecurityNotificationSettingSync {
         optional bool securityNotificationEnabled = 1;
-        optional int32 initialAppTheme = 2;
     }
     
     enum InsightDeliveryState {
@@ -4323,7 +4462,6 @@ message Message {
         optional string videoContentUrl = 7;
         optional EmbeddedMusic musicMetadata = 8;
         optional string videoContentCaption = 9;
-        optional string videoId = 10;
         enum SocialMediaPostType {
             NONE = 0;
             REEL = 1;
@@ -4541,25 +4679,6 @@ message Message {
         }
         enum OrderSurface {
             CATALOG = 1;
-        }
-    }
-    
-    message PaymentDetailsMessage {
-        optional ServiceType serviceType = 1;
-        optional Money amount = 2;
-        optional string payeeName = 3;
-        optional string payerName = 4;
-        optional int64 transactionTimestampMs = 5;
-        optional string transactionId = 6;
-        optional Status status = 7;
-        optional ContextInfo contextInfo = 17;
-        enum ServiceType {
-            UNKNOWN = 0;
-            UPI = 1;
-        }
-        enum Status {
-            STATUS_UNKNOWN = 0;
-            SUCCESS = 1;
         }
     }
     
@@ -4924,11 +5043,9 @@ message Message {
         optional int64 endTime = 9;
         optional bool hideParticipantName = 10;
         optional bool allowAddOption = 11;
-        optional bool shuffleOptions = 12;
         message Option {
             optional string optionName = 1;
             optional string optionHash = 2;
-            optional int64 optionDatetime = 3;
         }
         
     }
@@ -5035,16 +5152,6 @@ message Message {
         optional Message.SharedDeviceContactHashKeyShare sharedDeviceContactHashKeyShare = 36;
         optional Message.SharedDeviceContactHashKeyRequest sharedDeviceContactHashKeyRequest = 37;
         repeated string additionalPromptIds = 38;
-        optional GroupRootKeyRequest groupRootKeyRequest = 39;
-        optional MembershipFormKeyFingerprintVerification membershipFormKeyFingerprintVerification = 40;
-        optional GroupRootKeyShare groupRootKeyShare = 41;
-        optional MessageEditDisplayType messageEditDisplayType = 42;
-        optional DraftMessageSync draftMessageSync = 43;
-        optional Message.CompanionRecoveryKeyDistribution companionRecoveryKeyDistribution = 44;
-        enum MessageEditDisplayType {
-            DEFAULT = 0;
-            LINK_PREVIEW_ONLY = 1;
-        }
         enum Type {
             REVOKE = 0;
             EPHEMERAL_SETTING = 3;
@@ -5081,11 +5188,6 @@ message Message {
             ACP2_SETTING = 39;
             SHARED_DEVICE_CONTACT_HASH_KEY_SHARE = 40;
             SHARED_DEVICE_CONTACT_HASH_KEY_REQUEST = 41;
-            GROUP_ROOT_KEY_REQUEST = 42;
-            MEMBERSHIP_FORM_KEY_FINGERPRINT_VERIFICATION = 43;
-            GROUP_ROOT_KEY_SHARE = 44;
-            DRAFT_MESSAGE_SYNC = 45;
-            COMPANION_RECOVERY_KEY_DISTRIBUTION = 46;
         }
     }
     
@@ -5140,7 +5242,6 @@ message Message {
         enum WelcomeTrigger {
             CHAT_OPEN = 0;
             COMPANION_PAIRING = 1;
-            NON_META_AI_ACTIVATION = 2;
         }
     }
     
@@ -5189,7 +5290,6 @@ message Message {
         optional MessageKey requestMessageKey = 3;
         optional PaymentBackground background = 4;
         optional string transactionData = 5;
-        optional PaymentGift gift = 6;
     }
     
     message SenderKeyDistributionMessage {
@@ -5348,14 +5448,6 @@ message Message {
             optional bool isLottie = 5;
             optional string mimetype = 6;
             optional int32 premium = 7;
-            optional Audio audio = 8;
-            message Audio {
-                optional string fileName = 1;
-                optional bytes fileSha256 = 2;
-                optional string mimetype = 3;
-                optional bytes waveform = 4;
-            }
-            
         }
         
         enum StickerPackOrigin {
@@ -5423,10 +5515,10 @@ message Message {
     }
     
     message VideoEndCard {
-        required string username = 1;
-        required string caption = 2;
-        required string thumbnailImageUrl = 3;
-        required string profilePictureUrl = 4;
+        optional string username = 1;
+        optional string caption = 2;
+        optional string thumbnailImageUrl = 3;
+        optional string profilePictureUrl = 4;
     }
     
     message VideoMessage {
@@ -5471,20 +5563,6 @@ message Message {
         enum VideoSourceType {
             USER_VIDEO = 0;
             AI_GENERATED = 1;
-        }
-    }
-    
-    message VpcRequestMessage {
-        optional uint32 payloadSchemaVersion = 1;
-        optional ScopeHint scopeHint = 3;
-        optional bytes token = 4;
-        enum ScopeHint {
-            UNKNOWN = 0;
-            WA_ONLY = 1;
-            WAFFLE = 2;
-            WA_META_AI = 3;
-            META_AI_ONLY = 4;
-            FOA_ONLY = 5;
         }
     }
     
@@ -5542,9 +5620,6 @@ message MessageAssociation {
         POLL_ADD_OPTION = 20;
         AV1_VIDEO_DUAL_UPLOAD = 21;
         STREAMED_HD_VIDEO_DUAL_UPLOAD = 22;
-        ORIGINAL_VIDEO_DUAL_UPLOAD = 23;
-        ORIGINAL_IMAGE_DUAL_UPLOAD = 24;
-        STREAMED_HEVC_VIDEO_DUAL_UPLOAD = 25;
     }
 }
 
@@ -5570,7 +5645,7 @@ message MessageContextInfo {
     optional bytes associatedPrimaryIdentityKey = 19;
     optional string teeContextAnchorMessageId = 20;
     optional ACP2Setting acp2Setting = 21;
-    optional Message.ChatModeFutureProof chatModeFutureProof = 23;
+    optional bool lightE2Ee = 22;
     enum MessageAddonExpiryType {
         STATIC = 1;
         DEPENDENT_ON_PARENT = 2;
@@ -5590,27 +5665,193 @@ message MessageSecretMessage {
     optional bytes encPayload = 3;
 }
 
-message MetadataSnapshotRequest {
-    optional bytes historySync = 1;
-    optional string userJid = 2;
+message MessageText {
+    optional string text = 1;
+    repeated string mentionedJid = 2;
+    repeated Command commands = 3;
+    repeated Mention mentions = 4;
 }
 
-message MetadataSnapshotResponse {
-    optional Status status = 1;
-    enum Status {
-        STATUS_UNKNOWN = 0;
-        STORED = 1;
-        INVALID = 2;
-        RETRY = 3;
+message MessagingMailboxPublicData {
+    optional bytes epochHead = 1;
+    optional bytes deviceRosterHash = 2;
+    optional uint64 sequenceNumber = 3;
+    optional bytes sigPk = 4;
+    optional bytes encPk = 5;
+    optional bytes authPk = 6;
+}
+
+message MinosClientConfig {
+    optional int32 preferredMessageEncryptionVersion = 1;
+    optional int32 preferredMekEncryptionVersion = 2;
+}
+
+message MinosCommand {
+    oneof commandInput {
+        MinosEncryptAndSignMessageInput encryptAndSignMessage = 1;
+        MinosDecryptAndVerifyMessageInput decryptAndVerifyMessage = 2;
+        GenerateMekInput generateMek = 3;
+        GenerateMekRosterHashInput generateMekRosterHash = 4;
+        EncryptMekForDistributionInput encryptMekForDistribution = 5;
+        DecryptMekForDistributionInput decryptMekForDistribution = 6;
+        EncryptMeksForDistributionFromTransportSenderInput encryptMeksForDistributionFromTransportSender = 7;
+        DecryptMekForDistributionFromTransportSenderInput decryptMekForDistributionFromTransportSender = 8;
+        WrapTransportSigningPublicKeyInput wrapTransportSigningPublicKey = 9;
+        WrapTransportSigningSecretKeyInput wrapTransportSigningSecretKey = 10;
+        DeriveMailboxSigningKeypairInput deriveMailboxSigningKeypair = 11;
+        DeriveMailboxEncryptionKeypairInput deriveMailboxEncryptionKeypair = 12;
+        DeriveMailboxAuthKeypairInput deriveMailboxAuthKeypair = 13;
+        DeriveAttachmentAccessTokenSecretInput deriveAttachmentAccessTokenSecret = 14;
+        DeriveAttachmentPrimaryKeySecretInput deriveAttachmentPrimaryKeySecret = 15;
+        MinosOpenInitialEpochInput minosOpenInitialEpoch = 16;
+        MinosOpenEpochInput minosOpenEpoch = 17;
+        MinosValidateEpochInput minosValidateEpoch = 18;
+        MinosVerifySingleEpochInput minosVerifySingleEpoch = 19;
+        MinosThreadIdFromOneToOneThreadInput minosThreadIdFromOneToOneThread = 20;
+        MinosThreadIdFromActThreadIdInput minosThreadIdFromActThreadId = 21;
+        MandrakeOpenEpochInput mandrakeOpenEpoch = 22;
+        MandrakeEncryptMekInput mandrakeEncryptMek = 23;
+        MandrakeDecryptMekInput mandrakeDecryptMek = 24;
+        MandrakeOpenInitialEpochInput mandrakeOpenInitialEpoch = 25;
+        MandrakeValidateNewMmkFromMailboxInput mandrakeValidateNewMmkFromMailbox = 27;
+        MandrakeValidateNewMmkFromDetachedDeviceInput mandrakeValidateNewMmkFromDetachedDevice = 28;
+        DeriveMessagingMailboxKeypairsInput deriveMessagingMailboxKeypairs = 29;
+        DecryptSelfMmkDistributionInput decryptSelfMmkDistribution = 30;
+        MandrakeValidateAndDecryptSelfMmkInput mandrakeValidateAndDecryptSelfMmk = 31;
     }
 }
 
-message MinimumTcbPolicy {
-    optional uint32 minimumBootLoader = 1;
-    optional uint32 minimumTee = 2;
-    optional uint32 minimumSnp = 3;
-    optional uint32 minimumMicrocode = 4;
-    optional uint32 minimumFmc = 5;
+message MinosDecryptAndVerifyMessageInput {
+    optional bytes transportSigningPk = 1;
+    optional bytes mek = 2;
+    optional bytes encryptedMessageCiphertext = 3;
+    optional bytes encryptedMessageSignature = 4;
+    optional MinosMessageMetadata metadata = 5;
+    optional int32 messageEncryptionVersion = 6;
+    optional MinosClientConfig conf = 7;
+}
+
+message MinosDecryptAndVerifyMessageResult {
+    oneof result {
+        MinosDecryptAndVerifyMessageSuccess success = 1;
+        string errorMessage = 2;
+    }
+}
+
+message MinosDecryptAndVerifyMessageSuccess {
+    optional bytes plaintext = 1;
+}
+
+message MinosEncryptAndSignMessageInput {
+    optional bytes transportSigningSk = 1;
+    optional bytes mek = 2;
+    optional bytes plaintext = 3;
+    optional MinosMessageMetadata metadata = 4;
+    optional bytes transportSigningPk = 5;
+    optional MinosClientConfig conf = 6;
+}
+
+message MinosEncryptAndSignMessageResult {
+    optional bytes ciphertext = 1;
+    optional bytes signature = 2;
+    optional int32 version = 3;
+}
+
+message MinosMessageMetadata {
+    optional bytes mekId = 1;
+    optional uint64 timestamp = 2;
+    optional string messageId = 3;
+    optional bytes threadId = 4;
+}
+
+message MinosOpenEpochInput {
+    optional string userFbid = 1;
+    optional uint64 epochNumber = 2;
+    optional bytes exportRootKey = 3;
+    optional bytes previousExportRootKey = 4;
+    optional uint64 previousEpochNumber = 5;
+    optional bytes previousEpochHead = 6;
+}
+
+message MinosOpenEpochResult {
+    optional MinosSignedEpoch minosSignedEpoch = 1;
+}
+
+message MinosOpenInitialEpochInput {
+    optional string userFbid = 1;
+    optional uint64 epochNumber = 2;
+    optional bytes exportRootKey = 3;
+}
+
+message MinosOpenInitialEpochResult {
+    optional MinosSignedEpoch minosSignedEpoch = 1;
+}
+
+message MinosSignedEpoch {
+    optional EpochPublicData epochPublicData = 1;
+    optional EpochSignatures signatures = 2;
+    optional bytes epochHead = 3;
+}
+
+message MinosThreadIdFromActThreadIdInput {
+    optional string actThreadId = 1;
+}
+
+message MinosThreadIdFromActThreadIdResult {
+    optional bytes threadId = 1;
+}
+
+message MinosThreadIdFromOneToOneThreadInput {
+    optional string actThreadId = 1;
+    optional string selfFbid = 2;
+}
+
+message MinosThreadIdFromOneToOneThreadResult {
+    optional bytes threadId = 1;
+}
+
+message MinosValidateEpochInput {
+    optional EpochPublicData epochPublicData = 1;
+    optional EpochPublicData previousEpochPublicData = 2;
+    optional EpochSignatures signatures = 3;
+}
+
+message MinosValidateEpochResult {
+    oneof result {
+        bool valid = 1;
+        string errorMessage = 2;
+    }
+}
+
+message MinosVerifySingleEpochInput {
+    optional EpochPublicData epochPublicData = 1;
+    optional bytes signature = 2;
+}
+
+message MinosVerifySingleEpochResult {
+    optional bool valid = 1;
+}
+
+message MmkDistribution {
+    repeated MmkDistributionToDetachedDevice toDetachedDevices = 1;
+    optional MmkDistributionToMailbox toMailbox = 2;
+    optional uint64 version = 3;
+}
+
+message MmkDistributionToDetachedDevice {
+    optional bytes encryptedMmk = 1;
+    optional bytes recipDeviceHash = 2;
+}
+
+message MmkDistributionToMailbox {
+    optional bytes encryptedMmk = 1;
+    optional bytes recipMailboxHeadHash = 2;
+}
+
+message MmkFromDetachedDevice {
+    optional MessagingMailboxPublicData mmk = 1;
+    optional DetachedDevicePublicData fromDetachedDevice = 2;
+    optional MerkleMembershipProof membershipProof = 3;
 }
 
 message Money {
@@ -5679,12 +5920,6 @@ message MsgOpaqueData {
     optional string qrUrl = 62;
     optional MusicData musicData = 63;
     optional string pollAddedOptionName = 64;
-    optional string sharableEventInviteStatus = 65;
-    optional string sharableEventInviteLocationName = 66;
-    optional string sharableEventInviteCoverImageHandle = 67;
-    optional int64 sharableEventInviteLastUpdatedTsUsec = 68;
-    optional ReportingTokenContentInfo reportingTokenContentInfo = 69;
-    optional bool pollShuffleOptions = 70;
     message EventLocation {
         optional double degreesLatitude = 1;
         optional double degreesLongitude = 2;
@@ -5742,7 +5977,6 @@ message MsgOpaqueData {
         optional string addOptionMsgKey = 3;
         optional uint32 localId = 4;
         optional uint32 addOptionMsgT = 5;
-        optional uint32 authoredIndex = 6;
     }
     
     enum PollType {
@@ -5756,11 +5990,6 @@ message MsgOpaqueData {
     
     message PollVotesSnapshot {
         repeated MsgOpaqueData.PollVoteSnapshot pollVotes = 1;
-    }
-    
-    message ReportingTokenContentInfo {
-        optional bytes content = 1;
-        optional uint32 version = 2;
     }
     
 }
@@ -5866,25 +6095,10 @@ enum MutationProps {
     COMMUNITY_NESTING_STATE_ACTION = 99;
     SHARED_DEVICE_SECRET_ACTION = 100;
     HATCH_CVM_SECRET_ACTION = 101;
-    BUSINESS_FOLDER_CHAT_PREFERENCE_ACTION = 102;
     SHARE_OWN_PN = 10001;
     BUSINESS_BROADCAST_ACTION = 10002;
     AI_THREAD_DELETE_ACTION = 10003;
 }
-message NodeIdentity {
-    optional NodeIdentityType nodeIdentityType = 1;
-    optional bytes nodeIdentity = 2;
-}
-
-enum NodeIdentityType {
-    NODE_IDENTITY_TYPE_UNKNOWN = 0;
-    NODE_IDENTITY_TYPE_VCEK_HASH = 1;
-    NODE_IDENTITY_TYPE_CHIP_ID = 2;
-}
-message NodeToken {
-    optional bytes nodeToken = 1;
-}
-
 message NoiseCertificate {
     optional bytes details = 1;
     optional bytes signature = 2;
@@ -5932,125 +6146,20 @@ message OmittedConversationMetadata {
     repeated Conversation conversations = 6;
 }
 
-message OpenSealedThreadIdInput {
-    required uint64 backupId = 1;
-    required bytes sealedThreadId = 2;
-    repeated EpochKey epochs = 3;
-}
-
-message OpenSealedThreadIdOutput {
-    oneof result {
-        OpenSealedThreadIdSuccess success = 1;
-        string error = 2;
-    }
-}
-
-message OpenSealedThreadIdSuccess {
-    required string threadId = 1;
-    required int32 sealEpochAnonId = 2;
-}
-
 message OrfThreadIdInput {
-    required bytes orfClientState = 1;
-    required string threadId = 2;
+    optional bytes orfClientState = 1;
+    optional string threadId = 2;
 }
 
 message OrfThreadIdOutput {
-    oneof result {
-        OrfThreadIdSuccess success = 1;
-        string error = 2;
-    }
-}
-
-message OrfThreadIdSuccess {
-    required bytes orfThreadId = 1;
-}
-
-message PSIConversation {
-    repeated TEEMessage messages = 1;
-    optional string conversationName = 2;
-    optional PSIConversationType conversationType = 3;
-    enum PSIConversationType {
-        UNKNOWN = 0;
-        INDIVIDUAL = 1;
-        GROUP = 2;
-        OTHER = 3;
-    }
-}
-
-message PSIConversationContext {
-    repeated ChatMessage messages = 1;
-}
-
-message PSIMetadata {
-    optional PSIToolRequest toolRequest = 1;
-    optional AIAgentsChatDestination nextTurnDestination = 2;
-    optional bool skipReplayPrompt = 3;
-    repeated SuggestedPrompt suggestedPrompts = 4;
-}
-
-message PSIToolQueryData {
-    repeated PSIConversation conversations = 1;
-}
-
-message PSIToolQueryPlan {
-    repeated string conversations = 1;
-    optional string timeStart = 2;
-    optional string timeEnd = 3;
-    repeated string queries = 4;
-    optional int32 maxRelevant = 5;
-    optional int32 minRelevantPerQuery = 6;
-    optional int32 maxRelevantPerQuery = 7;
-    optional double distanceThreshold = 8;
-    optional int32 windowAbove = 9;
-    optional int32 windowBelow = 10;
-    optional int32 includeLastNMessages = 11;
-    optional int32 maxTotal = 12;
-    optional PSIToolQueryPlanScope queryScope = 13;
-    optional bool unreadOnly = 14;
-    optional PSIToolQueryPlanSearchStrategy searchStrategy = 15;
-    optional int32 rrfK = 16;
-    optional int32 rrfListDepth = 17;
-    optional PSIToolQueryPlanLastNScope includeLastNScope = 18;
-    optional double recencyTimeRankWeight = 22;
-    optional int32 recencyTimeRankPool = 23;
-    enum PSIToolQueryPlanLastNScope {
-        EVERY_CONVERSATION = 0;
-        CONVERSATIONS_WITH_HITS = 1;
-    }
-    enum PSIToolQueryPlanScope {
-        INDIVIDUAL_CHATS_ONLY = 0;
-        INDIVIDUAL_AND_GROUP_CHATS = 1;
-    }
-    enum PSIToolQueryPlanSearchStrategy {
-        SEMANTIC_ONLY = 0;
-        HYBRID = 1;
-    }
-}
-
-message PSIToolRequest {
-    repeated PSIToolQueryPlan queryPlan = 1;
+    optional bytes orfThreadId = 1;
+    optional string error = 2;
 }
 
 message PairingRequest {
     optional bytes companionPublicKey = 1;
     optional bytes companionIdentityKey = 2;
     optional bytes advSecret = 3;
-}
-
-message ParseCompanionTestMessageInput {
-    required bytes plaintext = 1;
-}
-
-message ParseCompanionTestMessageOutput {
-    oneof result {
-        ParseCompanionTestMessageSuccess success = 1;
-        string error = 2;
-    }
-}
-
-message ParseCompanionTestMessageSuccess {
-    required uint64 createdAtMs = 1;
 }
 
 message PastParticipant {
@@ -6118,20 +6227,6 @@ message PaymentBackground {
     enum Type {
         UNKNOWN = 0;
         DEFAULT = 1;
-    }
-}
-
-message PaymentGift {
-    optional uint32 version = 1;
-    optional string look = 2;
-    optional uint32 design = 3;
-    optional int64 seed = 4;
-    optional Occasion occasion = 5;
-    enum Occasion {
-        UNKNOWN = 0;
-        BIRTHDAY = 1;
-        NEW_YEAR = 2;
-        CHRISTMAS = 3;
     }
 }
 
@@ -6203,11 +6298,6 @@ message PaymentInfo {
     }
 }
 
-message PersonalizationInfo {
-    optional bytes identityToken = 1;
-    optional bool useTomm = 2;
-}
-
 message PhoneNumberToLIDMapping {
     optional string pnJid = 1;
     optional string lidJid = 2;
@@ -6232,10 +6322,6 @@ message PinInChat {
     }
 }
 
-message PlatformPolicy {
-    optional bool aliasCheckComplete = 1;
-}
-
 message Point {
     optional int32 xDeprecated = 1;
     optional int32 yDeprecated = 2;
@@ -6243,51 +6329,13 @@ message Point {
     optional double y = 4;
 }
 
-message Policy {
-    optional AmdSevSnpPolicy sevSnpPolicy = 1;
-    optional TransparencyPolicy transparencyPolicy = 2;
-    optional uint64 currentTime = 4;
-    optional TrustedNodePolicy trustedNodePolicy = 5;
-    optional bool requestTransparencyReport = 6;
-    optional bool requestTransparencyReportLocalServices = 7;
-}
-
 message PollAdditionalMetadata {
     optional bool pollInvalidated = 1;
     repeated PollNameHashHistoryEntry pollNameHashHistory = 2;
     repeated Message.PollCreationMessage.Option originalOptions = 3;
-    repeated PollOptionReplayEntry pollOptionReplayEntries = 4;
-    optional PollOptionReplayBase pollOptionReplayBase = 5;
     message PollNameHashHistoryEntry {
         optional string editStanzaId = 1;
         optional bytes pollNameHash = 2;
-    }
-    
-    message PollOptionReplayBase {
-        optional int64 boundaryTimestampMs = 1;
-        optional int64 editTimestampMs = 2;
-        repeated Option options = 3;
-        message Option {
-            optional bytes optionHash = 1;
-            optional int64 enteredTimestampMs = 2;
-            optional MessageKey addMessageKey = 3;
-        }
-        
-    }
-    
-    message PollOptionReplayEntry {
-        optional Type type = 1;
-        optional MessageKey messageKey = 2;
-        optional int64 serverTimestampMs = 3;
-        optional int64 editTimestampMs = 4;
-        repeated bytes optionHashes = 5;
-        optional MessageKey revokedMessageKey = 6;
-        enum Type {
-            UNKNOWN = 0;
-            EDIT = 1;
-            ADD = 2;
-            REVOKE = 3;
-        }
     }
     
 }
@@ -6325,59 +6373,6 @@ message PreKeySignalMessage {
 
 message PremiumMessageInfo {
     optional string serverCampaignId = 1;
-}
-
-message PrepareAddDeviceInput {
-    required string recoveryCode = 1;
-    required uint64 userId = 2;
-    required string encryptedSecretValuesJson = 3;
-    required uint64 virtualDeviceBaseEpochId = 4;
-    required uint64 activeEpochId = 5;
-    repeated AddDeviceSyncEpochInput syncEpochs = 6;
-}
-
-message PrepareAddDeviceOutput {
-    oneof result {
-        PrepareAddDeviceSuccess success = 1;
-        string error = 2;
-    }
-}
-
-message PrepareAddDeviceSuccess {
-    required AddDeviceKeysOutput deviceKeys = 1;
-    required EpochKey currentEpoch = 2;
-    required bytes mailboxRootSalt = 3;
-    required bytes orfRotationToken = 4;
-    required bytes deviceEpochHmac = 5;
-    required bytes epochRootKeyFingerprint = 6;
-    repeated int32 supportedEncryptionVersions = 7;
-    required bytes encryptionVersionSignature = 8;
-    required int32 clientVersion = 9;
-}
-
-message PrepareAddPeerDeviceInput {
-    required bytes advSecret = 1;
-    required bytes sealedPayload = 2;
-    required uint64 backupId = 3;
-    required uint64 userId = 4;
-    required bytes companionIdentityPub = 5;
-    required uint64 activeEpochId = 6;
-}
-
-message PrepareAddPeerDeviceOutput {
-    oneof result {
-        PrepareAddPeerDeviceSuccess success = 1;
-        string error = 2;
-    }
-}
-
-message PrepareAddPeerDeviceSuccess {
-    required PrepareAddDeviceSuccess enrolment = 1;
-    required uint64 serverDataId = 2;
-    required bytes companionDeviceBinding = 3;
-    optional uint64 historyStartTime = 4;
-    optional bytes identityBindingBlob = 5;
-    optional bytes bindingSigByLabyrinthDevice = 6;
 }
 
 message PrimaryEphemeralIdentity {
@@ -6424,14 +6419,14 @@ message QP {
         NOR = 3;
     }
     message Filter {
-        required string filterName = 1;
+        optional string filterName = 1;
         repeated QP.FilterParameters parameters = 2;
         optional QP.FilterResult filterResult = 3;
-        required QP.FilterClientNotSupportedConfig clientNotSupportedConfig = 4;
+        optional QP.FilterClientNotSupportedConfig clientNotSupportedConfig = 4;
     }
     
     message FilterClause {
-        required QP.ClauseType clauseType = 1;
+        optional QP.ClauseType clauseType = 1;
         repeated QP.FilterClause clauses = 2;
         repeated QP.Filter filters = 3;
     }
@@ -6475,50 +6470,47 @@ message RecordStructure {
     repeated SessionStructure previousSessions = 2;
 }
 
+message Reportable {
+    optional uint32 minVersion = 1;
+    optional uint32 maxVersion = 2;
+    optional uint32 notReportableMinVersion = 3;
+    optional bool never = 4;
+}
+
 message ReportingTokenInfo {
     optional bytes reportingTag = 1;
     optional uint64 reportingTagTimestamp = 2;
 }
 
-message RevocationPolicy {
-    optional TransparencyPolicy transparencyPolicy = 1;
-}
-
 message RotateEpochInput {
-    required bytes currentEpochRootKey = 1;
-    required int32 currentEpochAnonId = 2;
-    required uint64 currentEpochFbid = 3;
-    required bytes epochStorageAuthPrivateKey = 4;
+    optional bytes currentEpochRootKey = 1;
+    optional bytes currentEpochAnonId = 2;
+    optional uint64 currentEpochFbid = 3;
+    optional bytes epochStoragePrivateKey = 4;
     repeated RotateEpochMemberInput members = 5;
 }
 
 message RotateEpochMemberEdge {
-    required uint64 deviceId = 1;
-    required bytes encryptedEpochKey = 2;
-    required bytes deviceEpochHmac = 3;
+    optional uint64 deviceId = 1;
+    optional bytes encryptedEpochKey = 2;
+    optional bytes deviceEpochHmac = 3;
 }
 
 message RotateEpochMemberInput {
-    required uint64 deviceId = 1;
-    required bytes epochStoragePublicKey = 2;
-    required bytes devicePublicKey = 3;
-    required bytes prevDeviceEpochHmac = 4;
-    required bytes epochStoragePublicKeySig = 5;
+    optional uint64 deviceId = 1;
+    optional bytes epochStoragePublicKey = 2;
+    optional bytes devicePublicKey = 3;
 }
 
 message RotateEpochOutput {
-    oneof result {
-        RotateEpochSuccess success = 1;
-        string error = 2;
-    }
-}
-
-message RotateEpochSuccess {
-    required bytes newEpochRootKey = 1;
-    required int32 newEpochAnonId = 2;
-    required BackwardEdge backwardEdge = 4;
+    optional bytes newEpochRootKey = 1;
+    optional uint64 newEpochAnonId = 2;
+    optional uint64 newEpochFbid = 8;
+    optional bytes epochAnonId = 3;
+    optional BackwardEdge backwardEdge = 4;
     repeated RotateEpochMemberEdge memberEdges = 5;
-    required bytes epochRootKeyFingerprint = 6;
+    optional bytes epochRootKeyFingerprint = 6;
+    optional string error = 7;
 }
 
 message RoutingInfo {
@@ -6534,24 +6526,6 @@ message ScheduledMessageMetadata {
     optional string revealKeyId = 1;
     optional bytes revealKey = 2;
     optional uint64 scheduledTime = 3;
-}
-
-message SealThreadIdInput {
-    required bytes epochRootKey = 1;
-    required int32 epochAnonId = 2;
-    required uint64 backupId = 3;
-    required string threadId = 4;
-}
-
-message SealThreadIdOutput {
-    oneof result {
-        SealThreadIdSuccess success = 1;
-        string error = 2;
-    }
-}
-
-message SealThreadIdSuccess {
-    required bytes sealedThreadId = 1;
 }
 
 message SenderKeyDistributionMessage {
@@ -6595,7 +6569,6 @@ message SenderKeyStateStructure {
 
 message ServerErrorReceipt {
     optional string stanzaId = 1;
-    optional bool keepMediaKey = 2;
 }
 
 message SessionStructure {
@@ -6668,6 +6641,12 @@ message SignalMessage {
     optional bytes ciphertext = 4;
 }
 
+message SignedMmkDistributionFromMailbox {
+    optional MmkDistribution mmkDistribution = 1;
+    optional bytes signature = 2;
+    optional MessagingMailboxPublicData fromMailbox = 3;
+}
+
 message SignedPreKeyRecordStructure {
     optional uint32 id = 1;
     optional bytes publicKey = 2;
@@ -6686,7 +6665,6 @@ message StatusAttribution {
         StatusAttribution.GroupStatus groupStatus = 6;
         StatusAttribution.RLAttribution rlAttribution = 7;
         StatusAttribution.AiCreatedAttribution aiCreatedAttribution = 8;
-        StatusAttribution.StatusTemplate statusTemplate = 9;
     }
     message AiCreatedAttribution {
         optional Source source = 1;
@@ -6739,7 +6717,6 @@ message StatusAttribution {
             RAY_BAN_META_GLASSES = 1;
             OAKLEY_META_GLASSES = 2;
             HYPERNOVA_GLASSES = 3;
-            META_GLASSES = 4;
         }
     }
     
@@ -6762,14 +6739,6 @@ message StatusAttribution {
         }
     }
     
-    message StatusTemplate {
-        optional string templateId = 1;
-        optional string templateName = 2;
-        optional string thumbnailUrl = 3;
-        optional bool isAiGenerated = 4;
-        optional string categoryId = 5;
-    }
-    
     enum Type {
         UNKNOWN = 0;
         RESHARE = 1;
@@ -6784,7 +6753,6 @@ message StatusAttribution {
         STATUS_CLOSE_SHARING = 10;
         PAID_PARTNERSHIP = 11;
         USERNAME_STATUS = 12;
-        STATUS_TEMPLATES = 13;
     }
 }
 
@@ -6793,35 +6761,8 @@ message StatusMentionMessage {
 }
 
 message StatusPSA {
-    required uint64 campaignId = 44;
+    optional uint64 campaignId = 44;
     optional uint64 campaignExpirationTimestamp = 45;
-}
-
-message StatusPixKey {
-    optional string key = 1;
-    optional KeyType keyType = 2;
-    optional string displayName = 3;
-    enum KeyType {
-        UNKNOWN = 0;
-        CPF = 1;
-        CNPJ = 2;
-        PHONE = 3;
-        EMAIL = 4;
-        EVP = 5;
-    }
-}
-
-message StickerAudio {
-    optional string url = 1;
-    optional string mimetype = 2;
-    optional bytes fileSha256 = 3;
-    optional uint64 fileLength = 4;
-    optional uint32 seconds = 5;
-    optional bytes mediaKey = 7;
-    optional bytes fileEncSha256 = 8;
-    optional string directPath = 9;
-    optional int64 mediaKeyTimestamp = 10;
-    optional bytes waveform = 19;
 }
 
 message StickerMetadata {
@@ -6839,31 +6780,11 @@ message StickerMetadata {
     optional bool isLottie = 12;
     optional string imageHash = 13;
     optional bool isAvatarSticker = 14;
-    optional StickerAudio audio = 15;
 }
 
-message SuggestedPrompt {
-    optional string prompt = 1;
-    optional SuggestedPromptAction category = 2;
-}
-
-enum SuggestedPromptAction {
-    SUGGESTED_PROMPT_ACTION_UNSPECIFIED = 0;
-    SUGGESTED_PROMPT_ACTION_SUMMARY = 1;
-    SUGGESTED_PROMPT_ACTION_WRITE = 2;
-    SUGGESTED_PROMPT_ACTION_SEARCH = 3;
-}
-message SummaryRequest {
-    repeated TEEMessage messages = 1;
-    optional bool addAttribution = 2;
-    map<string, ConfigOverrideValue> config_overrides = 3;
-    repeated ConversationContext conversations = 4;
-}
-
-message SummaryResponse {
-    optional string text = 1;
-    optional TEEResponseStatus status = 2;
-    optional AIRichResponseUnifiedResponse unifiedResponse = 3;
+message SubProtocol {
+    optional bytes payload = 1;
+    optional int32 version = 2;
 }
 
 message SyncActionData {
@@ -6966,7 +6887,6 @@ message SyncActionValue {
     optional CommunityNestingStateAction communityNestingStateAction = 99;
     optional SharedDeviceSecretAction sharedDeviceSecretAction = 100;
     optional HatchCVMSecretAction hatchCvmSecretAction = 101;
-    optional BusinessFolderChatPreferenceAction businessFolderChatPreferenceAction = 102;
     message AgentAction {
         optional string name = 1;
         optional int32 deviceId = 2;
@@ -7024,7 +6944,7 @@ message SyncActionValue {
     }
     
     message BroadcastListParticipant {
-        required string lidJid = 1;
+        optional string lidJid = 1;
         optional string pnJid = 2;
     }
     
@@ -7090,16 +7010,6 @@ message SyncActionValue {
         optional bool activated = 1;
     }
     
-    message BusinessFolderChatPreferenceAction {
-        optional BusinessFolderChatPreference preference = 1;
-        enum BusinessFolderChatPreference {
-            BUSINESS_FOLDER_CHAT_PREFERENCE_UNKNOWN = 0;
-            BUSINESS_FOLDER_CHAT_PREFERENCE_AUTOMATIC = 1;
-            BUSINESS_FOLDER_CHAT_PREFERENCE_INBOX = 2;
-            BUSINESS_FOLDER_CHAT_PREFERENCE_BUSINESS = 3;
-        }
-    }
-    
     message CallLogAction {
         optional CallLogRecord callLogRecord = 1;
     }
@@ -7137,7 +7047,6 @@ message SyncActionValue {
         optional string pnJid = 5;
         optional string username = 6;
         optional string birthday = 7;
-        optional int32 nonE2EeType = 8;
     }
     
     message ContactManagerMetadataAction {
@@ -7153,15 +7062,15 @@ message SyncActionValue {
     }
     
     message CustomPaymentMethod {
-        required string credentialId = 1;
-        required string country = 2;
-        required string type = 3;
+        optional string credentialId = 1;
+        optional string country = 2;
+        optional string type = 3;
         repeated SyncActionValue.CustomPaymentMethodMetadata metadata = 4;
     }
     
     message CustomPaymentMethodMetadata {
-        required string key = 1;
-        required string value = 2;
+        optional string key = 1;
+        optional string value = 2;
     }
     
     message CustomPaymentMethodsAction {
@@ -7227,7 +7136,7 @@ message SyncActionValue {
     }
     
     message InteractiveMessageAction {
-        required InteractiveMessageActionMode type = 1;
+        optional InteractiveMessageActionMode type = 1;
         optional string agmId = 2;
         enum InteractiveMessageActionMode {
             DISABLE_CTA = 1;
@@ -7291,7 +7200,6 @@ message SyncActionValue {
         optional string firstName = 2;
         optional string username = 3;
         optional string birthday = 4;
-        optional int32 nonE2EeType = 5;
     }
     
     message LocaleSetting {
@@ -7340,8 +7248,8 @@ message SyncActionValue {
     }
     
     message MerchantPaymentPartnerAction {
-        required Status status = 1;
-        required string country = 2;
+        optional Status status = 1;
+        optional string country = 2;
         optional string gatewayName = 3;
         optional string credentialId = 4;
         enum Status {
@@ -7406,8 +7314,8 @@ message SyncActionValue {
     }
     
     message PaymentTosAction {
-        required PaymentNotice paymentNotice = 1;
-        required bool accepted = 2;
+        optional PaymentNotice paymentNotice = 1;
+        optional bool accepted = 2;
         enum PaymentNotice {
             BR_PAY_PRIVACY_POLICY = 0;
         }
@@ -7626,7 +7534,6 @@ message SyncActionValue {
         optional bool isLottie = 11;
         optional string imageHash = 12;
         optional bool isAvatarSticker = 13;
-        optional StickerAudio audio = 14;
     }
     
     message SubscriptionAction {
@@ -7683,7 +7590,6 @@ message SyncActionValue {
     
     message UnarchiveChatsSetting {
         optional bool unarchiveChats = 1;
-        optional bool unarchiveChannels = 2;
     }
     
     message UserStatusMuteAction {
@@ -7791,354 +7697,9 @@ message SyncdVersion {
     optional uint64 version = 1;
 }
 
-message TEEChatInfo {
-    optional string description = 1;
-    repeated TEEChatParticipantInfo participants = 2;
-    optional uint32 participantCount = 3;
-}
-
-message TEEChatParticipantInfo {
-    optional string name = 1;
-    optional string userId = 2;
-    optional bool isAdmin = 3;
-}
-
-message TEEClientSkill {
-    optional string name = 1;
-    optional string content = 2;
-    optional string version = 3;
-}
-
-enum TEEClientSurface {
-    TEE_CLIENT_UNKNOWN = 0;
-    TEE_CLIENT_WA = 1;
-    TEE_CLIENT_MSGR = 2;
-    TEE_CLIENT_IG = 3;
-    TEE_CLIENT_FB = 4;
-    TEE_CLIENT_SILVERSTONE = 5;
-}
-message TEEClientToolResponse {
-    optional string toolCallId = 1;
-    optional string toolName = 2;
-    optional string responseJson = 3;
-    optional string error = 4;
-    optional string errorMessage = 5;
-    repeated PlanStatus planStatuses = 6;
-    enum PlanStatus {
-        UNSPECIFIED = 0;
-        OK = 1;
-        NOT_FOUND = 2;
-        FAILED = 3;
-        EXCLUDED = 4;
-    }
-}
-
-message TEEClientToolSpec {
-    optional string name = 1;
-    optional string description = 2;
-    optional string argsSchemaJson = 3;
-}
-
-message TEEEncryptedMediaInfo {
-    optional TEEMessage.TEEMessageType type = 1;
-    optional string mimetype = 2;
-    optional bytes fileSha256 = 3;
-    optional uint64 fileLength = 4;
-    optional bytes fileEncSha256 = 5;
-    optional string directPath = 6;
-    optional bytes mediaKey = 7;
-    optional int64 mediaKeyTimestamp = 8;
-    optional bytes mediaDigest = 9;
-    optional string fileName = 10;
-}
-
-message TEEFetchPrekeyBundleRequest {
-    optional IdentityToken identityToken = 1;
-    optional string identifier = 2;
-}
-
-message TEEFetchPrekeyBundleResponse {
-    optional bytes identityKey = 1;
-    optional bytes signedPrekeyPublic = 2;
-    optional bytes signedPrekeySignature = 3;
-    optional uint32 signedPrekeyId = 4;
-    optional uint32 registrationId = 5;
-    optional uint32 deviceId = 6;
-    optional string identifier = 7;
-    optional TEEResponseStatus status = 8;
-}
-
-message TEELabyrinthContext {
-    optional TEELabyrinthReadBundle labyrinthReadBundle = 1;
-    repeated string labyrinthDeletedMessageIds = 2;
-}
-
-message TEELabyrinthReadBundle {
-    optional bytes graphqlAccessToken = 1;
-    repeated TEELabyrinthThreadKeys threadKeys = 2;
-    optional uint64 backupDeviceId = 3;
-    repeated EpochRoot epochs = 4;
-    optional bytes orfClientKey = 5;
-    optional uint64 waCanonicalUserFbid = 6;
-}
-
-message TEELabyrinthThreadKeys {
-    optional string chatJid = 1;
-    optional bytes orfThreadId = 2;
-    map<uint64, bytes> message_keys = 3;
-    optional string threadKey = 4;
-}
-
-message TEEMediaInfo {
-    optional string mimetype = 1;
-    optional bytes data = 2;
-    optional bytes mediaDigest = 3;
-    optional bytes fileSha256 = 4;
-    optional string directPath = 5;
-    optional string fileName = 6;
-}
-
-message TEEMessage {
-    optional TEEMessageType type = 1;
-    optional string text = 2;
-    optional string senderName = 3;
-    optional int64 timestampSeconds = 4;
-    optional int32 timezoneOffsetHour = 5;
-    repeated double distances = 6;
-    optional string messageId = 7;
-    repeated string expandedFromMessageIds = 8;
-    optional ChatRole role = 9;
-    repeated TEEMessageAddon messageAddOns = 10;
-    optional string senderJid = 11;
-    optional string quotedMessageId = 12;
-    optional bool isUnreadMessage = 13;
-    repeated TEEEncryptedMediaInfo mediaInfo = 14;
-    repeated TEEMediaInfo teeMediaInfo = 15;
-    repeated TEEToolCallInfo toolCallInfo = 16;
-    optional bytes e2EMessage = 17;
-    optional int32 retrievalRank = 19;
-    enum TEEMessageType {
-        DEFAULT = 0;
-        TEXT = 1;
-        IMAGE = 2;
-        VIDEO = 3;
-        AUDIO = 4;
-        CONTACT = 5;
-        LOCATION = 6;
-        LINK = 7;
-        DOCUMENT = 8;
-        GIF = 9;
-        STICKER = 10;
-        PAYMENT_REQUEST = 11;
-        POLL = 12;
-        EVENT = 13;
-        MEDIA_ALBUM = 14;
-        PRODUCT = 15;
-        PTT = 16;
-        REQUEST_WELCOME_MESSAGE = 17;
-        REACTION = 18;
-        KG_BUILD = 19;
-    }
-}
-
-message TEEMessageAddon {
-    required string targetMessageId = 1;
-    optional int64 timestampMs = 2;
-    optional string senderName = 3;
-    oneof addon {
-        TeeChatReaction reaction = 4;
-    }
-}
-
-message TEEModelConfig {
-    optional int64 promptId = 1;
-    optional int64 modelId = 2;
-}
-
-message TEEPrefixCacheContext {
-    optional bytes cacheSalt = 1;
-    optional bytes routingKey = 2;
-}
-
-message TEERequest {
-    optional TEERequestMetadata commonMetadata = 1;
-    oneof request {
-        SummaryRequest summaryRequest = 2;
-        AIAgentsChatRequest chatRequest = 3;
-        WriteWithAIRequest wwaiRequest = 4;
-        TestRequest testRequest = 5;
-        VoiceSessionRequest voiceSessionRequest = 6;
-        ActionSuggestionsRequest actionSuggestionsRequest = 7;
-        CheckIntegrityRequest checkIntegrityRequest = 8;
-        TeeLabRequest teeLabRequest = 9;
-        TeeChatRequest teeChatRequest = 10;
-        AISuggestedPromptsRequest suggestedPromptsRequest = 11;
-        GroupParticipationRequest groupParticipationRequest = 12;
-        GroupParticipationInferenceRequest groupParticipationInferenceRequest = 13;
-        AletheiaRequest aletheiaRequest = 14;
-        ChatParticipationRequest chatParticipationRequest = 15;
-        SummaryRequest attributionSummaryRequest = 16;
-        GaiaRequest gaiaRequest = 17;
-        UserDataAccessProvisioningRequest userDataAccessProvisioningRequest = 19;
-        MetadataSnapshotRequest metadataSnapshotRequest = 20;
-    }
-}
-
-message TEERequestKVStorageKeys {
-    optional bytes miStoreEncKey = 1;
-}
-
-message TEERequestMetadata {
-    optional string identifier = 1;
-    optional string locale = 2;
-    optional bytes serializedClientPolicy = 3;
-    optional bool enableTransparencyReporting = 4;
-    optional int32 timezoneOffsetHour = 5;
-    optional int32 timestampSeconds = 6;
-    optional string phoneNumberCountryCode = 7;
-    optional TEEClientSurface clientSurface = 8;
-    optional int32 requestFormatVersion = 9;
-    optional ViolationState violationState = 10;
-    optional AgeStatus ageStatus = 11;
-    optional string userAccountCountryCode = 12;
-    optional TEERequestKVStorageKeys kvStorageKeys = 13;
-    optional string timezoneName = 19;
-}
-
-message TEEResponse {
-    optional TEEResponseMetadata commonMetadata = 1;
-    optional MediaDigestsResponse mediaDigestsResponse = 15;
-    oneof response {
-        SummaryResponse summaryResponse = 2;
-        AIAgentsChatResponse chatResponse = 3;
-        WriteWithAIResponse wwaiResponse = 4;
-        TestResponse testResponse = 5;
-        VoiceSessionResponse voiceSessionResponse = 6;
-        ActionSuggestionsResponse actionSuggestionsResponse = 7;
-        CheckIntegrityResponse checkIntegrityResponse = 8;
-        TeeLabResponse teeLabResponse = 9;
-        TeeChatResponse teeChatResponse = 10;
-        AISuggestedPromptsResponse suggestedPromptsResponse = 11;
-        GroupParticipationResponse groupParticipationResponse = 12;
-        GroupParticipationInferenceResponse groupParticipationInferenceResponse = 13;
-        AletheiaResponse aletheiaResponse = 14;
-        UserDataAccessProvisioningResponse userDataAccessProvisioningResponse = 17;
-        MetadataSnapshotResponse metadataSnapshotResponse = 18;
-    }
-}
-
-message TEEResponseMetadata {
-    optional string identifier = 1;
-    repeated bytes attestationBundles = 2;
-    optional TEEModelConfig teeModelConfig = 3;
-    optional TEEResponseStatus status = 4;
-    repeated DynamicArtifactDigest dynamicArtifactDigests = 5;
-    optional ViolationSignal violationSignal = 6;
-    optional TEETelemetry telemetry = 7;
-    optional bool isLastChunk = 8;
-}
-
-enum TEEResponseStatus {
-    SUCCESS = 0;
-    FAILED_LOW_CONFIDENCE = 1;
-    FAILED_TOO_MANY_TOKENS = 2;
-    IN_PROGRESS = 3;
-    FAILED_VIOLATION = 4;
-    FAILED_UNKNOWN = 5;
-    SUCCESS_NO_RESPONSE = 6;
-    SUCCESS_RATE_LIMITED = 7;
-    FAILURE_NO_RESPONSE = 8;
-    FAILED_CANNED_RESPONSE = 9;
-    IN_PROGRESS_REASONING = 10;
-    FAILURE_INCOMPLETE_RESPONSE = 11;
-}
-message TEERoutingRT2DispatchPayload {
-    optional string teeIkId = 1;
-    optional bytes pkmsg = 2;
-    optional string messageId = 3;
-    optional string senderJid = 4;
-    optional uint32 senderDeviceId = 5;
-    optional string chatJid = 6;
-    optional string botFbid = 7;
-    optional int32 encCount = 8;
-    optional string threadKey = 9;
-}
-
-message TEETelemetry {
-    repeated TEEToolCallInfo toolCalls = 1;
-    map<string, string> extra_fields = 2;
-}
-
-message TEEToolCallInfo {
-    optional string name = 1;
-    map<string, string> extra_fields = 2;
-}
-
 message TapLinkAction {
     optional string title = 1;
     optional string tapUrl = 2;
-}
-
-message TeeChatContext {
-    repeated ConversationContext conversationContext = 1;
-    optional string anchorMessageId = 2;
-}
-
-message TeeChatReaction {
-    optional string reaction = 1;
-    optional string targetMessageId = 2;
-}
-
-message TeeChatRequest {
-    optional TEEMessage message = 1;
-    optional ConversationContext conversationHistory = 2;
-    optional TeeChatContext additionalContext = 3;
-    map<string, ConfigOverrideValue> config_overrides = 4;
-    optional AIPersonaMetadata aiPersonaMetadata = 5;
-    repeated TEEClientToolSpec clientToolSpecs = 6;
-    repeated TEEClientSkill clientSkills = 7;
-    repeated TEEClientToolResponse clientToolResponses = 8;
-    optional PersonalizationInfo personalizationInfo = 9;
-    optional TEEPrefixCacheContext prefixCacheContext = 18;
-}
-
-message TeeChatResponse {
-    optional string response = 1;
-    optional AIRichResponseUnifiedResponse unifiedResponse = 2;
-    map<string, ConfigOverrideValue> config_overrides = 3;
-    optional TeeClientToolRequest clientToolRequest = 4;
-    repeated TeeClientToolRequest clientToolRequests = 10;
-    optional string messageId = 5;
-    optional TeeChatReaction reaction = 6;
-    repeated TEEMessageAddon messageAddOns = 7;
-    repeated TEEToolCallInfo toolCalls = 8;
-    repeated TEEClientSkill skillUpdates = 9;
-}
-
-message TeeClientToolRequest {
-    optional PSIToolRequest psiRequest = 1;
-    optional string toolName = 2;
-    optional string toolCallId = 3;
-    optional string argumentsJson = 4;
-}
-
-message TeeLabRequest {
-    oneof request {
-        GenericRequest genericRequest = 1;
-        AggregationRequest aggregationRequest = 2;
-    }
-}
-
-message TeeLabResponse {
-    oneof response {
-        GenericResponse genericResponse = 1;
-    }
-}
-
-message TeePlatformTcb {
-    oneof tcb {
-        AmdSevSnpPolicy amdSevSnp = 1;
-    }
 }
 
 message TemplateButton {
@@ -8165,17 +7726,6 @@ message TemplateButton {
     
 }
 
-message TestRequest {
-    optional string message = 1;
-    optional int32 maxTokens = 2;
-    map<string, ConfigOverrideValue> config_overrides = 3;
-}
-
-message TestResponse {
-    optional string response = 1;
-    optional TEEResponseStatus status = 2;
-}
-
 message ThreadID {
     optional ThreadType threadType = 1;
     optional MessageKey threadKey = 2;
@@ -8184,27 +7734,6 @@ message ThreadID {
         VIEW_REPLIES = 1;
         AI_THREAD = 2;
     }
-}
-
-message TransparencyPolicy {
-    repeated bytes trustedKeys = 1;
-}
-
-message TransparencyReport {
-    repeated bytes attestationBundles = 1;
-    repeated LocalServiceStream localServiceStreams = 2;
-}
-
-message TrustedNode {
-    optional string nodeServiceName = 1;
-    optional NodeIdentity nodeIdentity = 2;
-    optional NodeToken nodeToken = 3;
-    repeated TrustedNode trustedNodes = 4;
-}
-
-message TrustedNodePolicy {
-    optional string requestName = 1;
-    repeated TrustedNode trustedNodes = 2;
 }
 
 message UnCountedAssociatedMessageList {
@@ -8227,23 +7756,6 @@ message UrlTrackingMap {
         optional uint32 cardIndex = 4;
     }
     
-}
-
-message UserDataAccessProvisioningRequest {
-    optional string userJid = 1;
-    optional TEELabyrinthReadBundle labyrinthReadBundle = 2;
-    optional bytes userRootKey = 3;
-}
-
-message UserDataAccessProvisioningResponse {
-    optional Status status = 1;
-    enum Status {
-        STATUS_UNKNOWN = 0;
-        STORED = 1;
-        INVALID = 2;
-        AUTH_REQUIRED = 3;
-        RETRY = 4;
-    }
 }
 
 message UserPassword {
@@ -8275,7 +7787,7 @@ message UserPassword {
 }
 
 message UserReceipt {
-    required string userJid = 1;
+    optional string userJid = 1;
     optional int64 receiptTimestamp = 2;
     optional int64 readTimestamp = 3;
     optional int64 playedTimestamp = 4;
@@ -8297,75 +7809,14 @@ message VerifiedNameCertificate {
     
 }
 
-message ViolationRecord {
-    optional int64 violationTsMs = 1;
-    optional ViolationStatus status = 2;
-}
-
-message ViolationSignal {
-    required ViolationStatus status = 1;
-}
-
-message ViolationState {
-    repeated ViolationRecord violations = 1;
-}
-
-enum ViolationStatus {
-    VIOLATION_STATUS_UNKNOWN = 0;
-    NO_VIOLATION = 1;
-    VIOLATION = 2;
-    VIOLATION_CYS = 3;
-}
 message VirtualDeviceOutput {
-    required bytes vdId = 1;
-    required bytes vdPublicKey = 2;
-    required bytes vdEpochStoragePublicKey = 3;
-    required bytes vdEpochStoragePublicKeySig = 4;
-    required bytes ocmfRotationToken = 5;
-    required bytes deviceEpochHmac = 6;
-    required EncryptedSecretValuesOutput encryptedSecretValues = 7;
-}
-
-message VoiceSessionRequest {
-    optional bytes requestBytes = 1;
-}
-
-message VoiceSessionResponse {
-    optional bytes responseBytes = 1;
-}
-
-message WAConversation {
-    optional ConversationType type = 1;
-    optional string conversationName = 2;
-    optional bool isAgentConversation = 3;
-    optional string chatJid = 4;
-    optional TEEChatInfo chatInfo = 5;
-    repeated WAMessage messages = 6;
-}
-
-message WAMessage {
-    optional bytes webMessageInfo = 1;
-    optional WAMessageAdditionalInfo additionalInfo = 2;
-}
-
-message WAMessageAdditionalInfo {
-    optional string messageId = 1;
-    optional string senderJid = 2;
-    optional uint32 senderDeviceId = 3;
-    optional int64 timestampSeconds = 4;
-    optional bool isUnreadMessage = 5;
-    repeated double distances = 6;
-    repeated string expandedFromMessageIds = 7;
-    repeated TEEToolCallInfo toolCallInfo = 8;
-    optional bytes mediaDigest = 9;
-    optional ChatRole role = 10;
-    optional int32 retrievalRank = 11;
-    optional MediaDigestSource mediaDigestSource = 12;
-    enum MediaDigestSource {
-        MEDIA_DIGEST_SOURCE_UNSPECIFIED = 0;
-        SERVER = 1;
-        CLIENT_TRANSCRIPT = 2;
-    }
+    optional bytes vdId = 1;
+    optional bytes vdPublicKey = 2;
+    optional bytes vdEpochStoragePublicKey = 3;
+    optional bytes vdEpochStoragePublicKeySig = 4;
+    optional bytes ocmfRotationToken = 5;
+    optional bytes deviceEpochHmac = 6;
+    optional EncryptedSecretValuesOutput encryptedSecretValues = 7;
 }
 
 message WallpaperSettings {
@@ -8433,7 +7884,7 @@ enum WebLinkRenderConfig {
     SYSTEM = 1;
 }
 message WebMessageInfo {
-    required MessageKey key = 1;
+    optional MessageKey key = 1;
     optional Message message = 2;
     optional uint64 messageTimestamp = 3;
     optional Status status = 4;
@@ -8506,7 +7957,6 @@ message WebMessageInfo {
     optional string decisionId = 82;
     repeated string decisionSources = 83;
     optional EventInviteAdditionalMetadata eventInviteAdditionalMetadata = 84;
-    optional uint64 groupHistoryLastCountedMessageTimestamp = 85;
     enum BizPrivacyStatus {
         E2EE = 0;
         FB = 2;
@@ -8789,9 +8239,6 @@ message WebMessageInfo {
         SPLIT_PAYMENT_MARKED_AS_PAID = 289;
         POLL_OPTIONS_REMOVED = 290;
         POLL_ADDED_OPTION_REMOVED = 291;
-        POLL_OPTION_ADDED = 292;
-        GROUP_CUSTOM_REACTIONS = 293;
-        SCHEDULED_MESSAGE_DELETED = 294;
     }
 }
 
@@ -8807,16 +8254,330 @@ message WebNotificationsInfo {
     repeated WebMessageInfo notifyMessages = 5;
 }
 
-message WriteWithAIRequest {
-    required string text = 1;
-    required string tone = 2;
-    optional int32 numSuggestions = 3;
-    optional TEEMessage quotedMessage = 4;
-    optional ConversationContext conversationContext = 5;
-    map<string, ConfigOverrideValue> config_overrides = 6;
+message WrapTransportSigningPublicKeyInput {
+    optional bytes keyBytes = 1;
 }
 
-message WriteWithAIResponse {
-    repeated string suggestions = 1;
-    optional TEEResponseStatus status = 2;
+message WrapTransportSigningPublicKeyResult {
+    optional bytes prefixedKey = 1;
 }
+
+message WrapTransportSigningSecretKeyInput {
+    optional bytes keyBytes = 1;
+}
+
+message WrapTransportSigningSecretKeyResult {
+    optional bytes prefixedKey = 1;
+}
+
+// >>> wa.voip (VoIP engine, generated by decode-voip-wasm.js) >>>
+enum DataChannelMessage_MessageScope {
+    MESSAGE_SCOPE_UNSPECIFIED = 0;
+    MESSAGE_SCOPE_RELAY_READABLE = 1;
+    MESSAGE_SCOPE_END_TO_END = 2;
+}
+
+enum DataChannelMessage_MessageType {
+    MESSAGE_TYPE_UNSPECIFIED = 0;
+    MESSAGE_TYPE_DATA = 1;
+    MESSAGE_TYPE_CONTROL = 2;
+}
+
+enum DataChannelMessage_RoutingMode {
+    ROUTING_MODE_UNSPECIFIED = 0;
+    ROUTING_MODE_RELAY_ONLY = 1;
+    ROUTING_MODE_SELECTIVE_FORWARD = 2;
+    ROUTING_MODE_BROADCAST = 3;
+}
+
+enum HbhControlPayload_ControlType {
+    CONTROL_TYPE_UNSPECIFIED = 0;
+    CONTROL_TYPE_GO_AWAY = 1;
+}
+
+enum RekeyKeyType {
+    REKEY_KEY_AUDIO = 0;
+    REKEY_KEY_VIDEO = 1;
+    REKEY_KEY_APPDATA = 2;
+}
+
+enum RxVidSubscriptionInfo_VideoQuality {
+    DEFAULT = 0;
+    LOW = 1;
+    MEDIUM = 2;
+    HIGH = 3;
+    HD = 4;
+}
+
+enum SenderSubscriptionExt_TemporalLayer {
+    BASE = 0;
+    ENHANCEMENT = 1;
+}
+
+enum StreamDescriptor_PayloadType {
+    Media = 0;
+    Fec = 1;
+    Nack = 2;
+    HbhFec = 3;
+    AppData = 4;
+}
+
+enum StreamDescriptor_StreamLayer {
+    Audio = 0;
+    VideoStream0 = 1;
+    VideoStream1 = 2;
+    HbhFecClientToServer = 3;
+    HbhFecServerToClient = 4;
+    AppDataStream0 = 5;
+    LiveTranscriptionStream0 = 6;
+    IMUDataStream0 = 7;
+    ScreenShareVideoStream0 = 8;
+    ScreenShareVideoStream1 = 9;
+}
+
+// original: wa.voip.appDataMessage
+message appDataMessage {
+    reactionInfo reaction_info = 1;
+    liveTranscriptionInfo transcription_info = 2;
+    arEffectInfo ar_effect_info = 3;
+}
+
+// original: wa.voip.appDataPayloads
+message appDataPayloads {
+    repeated appDataMessage messages = 1;
+}
+
+// original: wa.voip.AQSStats
+message AQSStats {
+    optional int32 aqs = 1;
+}
+
+// original: wa.voip.arEffectInfo
+message arEffectInfo {
+    uint64 transaction_id = 1;
+    string ar_effect_id = 2;
+}
+
+// original: wa.voip.BackupMute
+message BackupMute {
+    bool is_muted = 1;
+}
+
+// original: wa.voip.BackupRelayLatency
+message BackupRelayLatency {
+    uint32 ipv4 = 1;
+    bytes ipv6 = 2;
+    uint32 port = 3;
+    sint32 latency_ms = 4;
+    uint32 tx_bitrate = 5;
+    uint32 rx_bitrate = 6;
+    uint64 conn_id = 7;
+    bool is_xpop_relay = 8;
+    bool is_favored = 9;
+    string relay_name = 10;
+}
+
+// original: wa.voip.BackupRelayLatencyReport
+message BackupRelayLatencyReport {
+    int32 relay_transaction_id = 1;
+    repeated BackupRelayLatency relays = 2;
+}
+
+// original: wa.voip.BackupSignalEnvelope
+message BackupSignalEnvelope {
+    BackupRelayLatencyReport relay_latency = 1;
+    BackupMute mute = 2;
+    BackupVideoState video_state = 3;
+    BackupTerminate terminate = 4;
+    BackupTransport transport = 5;
+}
+
+// original: wa.voip.BackupTerminate
+message BackupTerminate {
+    string reason = 1;
+}
+
+// original: wa.voip.BackupTransport
+message BackupTransport {
+    uint32 transport_msg_type = 1;
+    repeated BackupTransportCandidate candidates = 2;
+    int32 net_medium = 3;
+    int32 protocol = 4;
+    uint32 refl_ipv4 = 5;
+    bytes refl_ipv6 = 6;
+    uint32 refl_port = 7;
+    uint32 p2p_cand_round = 8;
+    int32 net_health_status = 9;
+    string ice_ufrag = 10;
+    string ice_pwd = 11;
+    string cert_fingerprint = 12;
+    string cert_algorithm = 13;
+}
+
+// original: wa.voip.BackupTransportCandidate
+message BackupTransportCandidate {
+    uint32 ipv4 = 1;
+    bytes ipv6 = 2;
+    uint32 port = 3;
+    uint32 priority = 4;
+}
+
+// original: wa.voip.BackupVideoState
+message BackupVideoState {
+    int32 video_state = 1;
+    int32 transaction_id = 2;
+    int32 device_orientation = 3;
+    int32 codec_scheme = 4;
+    string vid_dec_capability = 5;
+}
+
+// original: wa.voip.BwaInfo
+message BwaInfo {
+    uint32 id = 1;
+    uint32 num_participants = 2;
+}
+
+// original: wa.voip.BwaStream
+message BwaStream {
+    uint32 bitrate = 1;
+    uint64 subscribed_pids_bitmap_0_63 = 2;
+    uint64 subscribed_pids_bitmap_64_127 = 3;
+}
+
+// original: wa.voip.DataChannelMessage
+message DataChannelMessage {
+    uint32 from_pid = 1;
+    repeated uint32 recipient_pids = 2;
+    DataChannelMessage_RoutingMode routing_mode = 3;
+    DataChannelMessage_MessageScope scope = 4;
+    DataChannelMessage_MessageType message_type = 5;
+    bytes payload = 6;
+    uint32 transaction_id = 7;
+}
+
+// original: wa.voip.E2eRekeyPayload
+message E2eRekeyPayload {
+    repeated RekeyKeyEntry keys = 1;
+}
+
+// original: wa.voip.HbhControlPayload
+message HbhControlPayload {
+    HbhControlPayload_ControlType type = 1;
+    string reason = 2;
+}
+
+// original: wa.voip.liveTranscriptionInfo
+message liveTranscriptionInfo {
+    uint64 transcript_id = 1;
+    string caption = 2;
+    string language = 3;
+}
+
+// original: wa.voip.PeerFeedback
+message PeerFeedback {
+    optional VideoSenderStats video_sender_stats = 1;
+    optional VideoFeedbackMessage video_fb_msg = 2;
+    optional AQSStats aqs_stats = 3;
+    optional bool noise_suppression_ui_status = 4;
+}
+
+// original: wa.voip.reactionInfo
+message reactionInfo {
+    uint64 transaction_id = 1;
+    string reaction = 2;
+}
+
+// original: wa.voip.RekeyKeyEntry
+message RekeyKeyEntry {
+    RekeyKeyType type = 1;
+    bytes key = 2;
+}
+
+// original: wa.voip.RtcpRxSubscriptions
+message RtcpRxSubscriptions {
+    repeated RtcpRxSubscriptionsPerParticipant rx_subscriptions = 1;
+}
+
+// original: wa.voip.RtcpRxSubscriptionsPerParticipant
+message RtcpRxSubscriptionsPerParticipant {
+    uint32 tx_pid = 1;
+    RxSubscriptions rx_subscriptions = 2;
+}
+
+// original: wa.voip.RxSubscriptions
+message RxSubscriptions {
+    repeated uint32 vid_rx_pids = 1;
+    repeated RxVidSubscriptionInfo vid_subscriptions = 2;
+}
+
+// original: wa.voip.RxVidSubscriptionInfo
+message RxVidSubscriptionInfo {
+    uint32 pid = 1;
+    RxVidSubscriptionInfo_VideoQuality vid_quality = 2;
+}
+
+// original: wa.voip.SenderSubscriptionExt
+message SenderSubscriptionExt {
+    SenderSubscriptionExt_SSrcsToPidAssignments ssrcLayers = 1;
+}
+
+// original: wa.voip.SenderSubscriptionExt.PidTemporalLayer
+message SenderSubscriptionExt_PidTemporalLayer {
+    uint32 pid = 1;
+    SenderSubscriptionExt_TemporalLayer layerId = 2;
+}
+
+// original: wa.voip.SenderSubscriptionExt.SSrcsToPidAssignments
+message SenderSubscriptionExt_SSrcsToPidAssignments {
+    repeated uint32 ssrcs = 1;
+    repeated SenderSubscriptionExt_PidTemporalLayer pids = 2;
+}
+
+// original: wa.voip.SenderSubscriptions
+message SenderSubscriptions {
+    repeated SenderSubscriptionExt subscriptions = 1;
+}
+
+// original: wa.voip.SimulcastBwaResults
+message SimulcastBwaResults {
+    BwaInfo info = 1;
+    BwaStream stream1 = 2;
+    BwaStream stream2 = 3;
+}
+
+// original: wa.voip.SrtpAfbStreamInfo
+message SrtpAfbStreamInfo {
+    bool is_valid = 1;
+    uint32 ssrc = 2;
+    uint32 rtcp_index = 3;
+    uint64 rtp_index = 4;
+}
+
+// original: wa.voip.SrtpAfbStreams
+message SrtpAfbStreams {
+    repeated SrtpAfbStreamInfo srtp_afb = 1;
+}
+
+// original: wa.voip.StreamDescriptor
+message StreamDescriptor {
+    StreamDescriptor_StreamLayer stream_layer = 1;
+    StreamDescriptor_PayloadType payload_type = 2;
+    uint32 ssrc = 3;
+    bool is_uplink_prefetch_enabled = 4;
+}
+
+// original: wa.voip.StreamDescriptors
+message StreamDescriptors {
+    repeated StreamDescriptor stream_descriptors = 1;
+}
+
+// original: wa.voip.VideoFeedbackMessage
+message VideoFeedbackMessage {
+    optional int32 freeze_state = 1;
+}
+
+// original: wa.voip.VideoSenderStats
+message VideoSenderStats {
+    optional int32 sender_bwe = 1;
+}
+// <<< wa.voip <<<
